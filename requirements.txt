@@ -1,0 +1,5 @@
+PySide6>=6.6,<7
+PyMuPDF>=1.24,<2
+Pillow>=10,<12
+# OCR opcional: pip install pytesseract (e instalar Tesseract OCR no Windows)
+# Testes: pytest>=8

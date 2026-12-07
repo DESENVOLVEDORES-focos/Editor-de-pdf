@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pdf
+*.portfolio
+/Editor-de-portfolios-escolares.zip
