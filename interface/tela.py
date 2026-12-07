@@ -1,7 +1,7 @@
 from PySide6.QtCore import Qt, Signal, QUrl, QRectF
-from PySide6.QtGui import QPixmap, QImage, QPen, QColor, QBrush
+from PySide6.QtGui import QPixmap, QImage, QPen, QColor, QBrush, QPainter
 from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, QGraphicsRectItem
-import fitz
+import pymupdf as fitz
 
 class ElementoItem(QGraphicsRectItem):
     def __init__(self, element, scale):
@@ -30,7 +30,7 @@ class TelaPDF(QGraphicsView):
         super().__init__(parent); self.setAcceptDrops(True); self.setScene(QGraphicsScene(self))
         self.setBackgroundBrush(QColor('#e7ebf0')); self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setDragMode(QGraphicsView.DragMode.NoDrag); self.scale_pdf=1; self._elements=[]
-        self.setRenderHints(self.renderHints() | self.RenderHint.Antialiasing | self.RenderHint.SmoothPixmapTransform)
+        self.setRenderHints(self.renderHints() | QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
     def show_page(self, pdf, index, zoom=1.0, fit=True):
         self.scene().clear(); self._elements=[]
         page=pdf.doc[index]

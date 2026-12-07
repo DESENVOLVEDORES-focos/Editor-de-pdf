@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-import fitz
+import pymupdf as fitz
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QToolBar,QLabel,QListWidget,

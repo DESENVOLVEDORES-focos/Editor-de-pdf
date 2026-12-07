@@ -1,6 +1,6 @@
 """Leitura e edição segura de PDFs usando PyMuPDF. Coordenadas sempre em pontos PDF."""
 from __future__ import annotations
-import fitz
+import pymupdf as fitz
 from pathlib import Path
 from typing import Any
 from imagens.processamento import imagem_para_quadro
