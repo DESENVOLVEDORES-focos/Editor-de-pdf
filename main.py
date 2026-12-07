@@ -4,7 +4,7 @@ from interface.main_window import JanelaPrincipal
 
 def main():
     app=QApplication(sys.argv)
-    app.setApplicationName('Editor de Portfólios')
+    app.setApplicationName('Visualizador de PDF')
     window=JanelaPrincipal(); window.show()
     return app.exec()
 

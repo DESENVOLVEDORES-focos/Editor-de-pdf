@@ -1,79 +1,126 @@
-from PySide6.QtCore import Qt, Signal, QUrl, QRectF
-from PySide6.QtGui import QPixmap, QImage, QPen, QColor, QBrush, QPainter
-from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, QGraphicsRectItem
-import pymupdf as fitz
+"""Visualização contínua de páginas PDF com renderização sob demanda."""
+from collections import OrderedDict
+from PySide6.QtCore import Qt, QRectF, Signal
+from PySide6.QtGui import QColor, QImage, QPainter, QPen, QPixmap
+from PySide6.QtWidgets import QWidget
 
-class ElementoItem(QGraphicsRectItem):
-    def __init__(self, element, scale):
-        r=fitz.Rect(element['rect'])
-        super().__init__(QRectF(r.x0*scale,r.y0*scale,r.width*scale,r.height*scale))
-        self.element=element; self.scale=scale
-        self.setPen(QPen(QColor('#20a4f3' if element['kind']=='image' else '#f59e0b'),2,Qt.PenStyle.DashLine))
-        self.setBrush(QBrush(QColor(32,164,243,20)))
-        self.setZValue(5); self.setFlag(self.GraphicsItemFlag.ItemIsSelectable,True)
-        self.setFlag(self.GraphicsItemFlag.ItemIsMovable,True)
-        self.setFlag(self.GraphicsItemFlag.ItemSendsGeometryChanges,True)
-        self.setToolTip('Foto: clique para selecionar e arraste para mover' if element['kind']=='image' else 'Texto: selecione e use Editar texto')
-    def mousePressEvent(self,event):
-        self._press_pos=self.pos()
-        super().mousePressEvent(event)
-    def mouseReleaseEvent(self,event):
-        super().mouseReleaseEvent(event)
-        if self.scene() and self.scene().views() and (self.pos()-getattr(self,'_press_pos',self.pos())).manhattanLength()>2:
-            self.scene().views()[0].elementMoved.emit(self.element, (self.rect().x()+self.pos().x())/self.scale, (self.rect().y()+self.pos().y())/self.scale)
+class TelaPDF(QWidget):
+    paginaMudou = Signal(int)
+    MARGEM = 22
+    ESPACO = 18
 
-class TelaPDF(QGraphicsView):
-    imageDropped=Signal(str, object)
-    elementSelected=Signal(object)
-    elementMoved=Signal(object,float,float)
-    def __init__(self,parent=None):
-        super().__init__(parent); self.setAcceptDrops(True); self.setScene(QGraphicsScene(self))
-        self.setBackgroundBrush(QColor('#e7ebf0')); self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setDragMode(QGraphicsView.DragMode.NoDrag); self.scale_pdf=1; self._elements=[]
-        self.setRenderHints(self.renderHints() | QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
-    def show_page(self, pdf, index, zoom=1.0, fit=True):
-        self.scene().clear(); self._elements=[]
-        page=pdf.doc[index]
-        factor=1.4
-        pix=page.get_pixmap(matrix=fitz.Matrix(factor,factor),alpha=False)
-        qimg=QImage(pix.samples,pix.width,pix.height,pix.stride,QImage.Format.Format_RGB888).copy()
-        pm=QPixmap.fromImage(qimg)
-        avail=self.viewport().size()
-        fit_scale=min((avail.width()-34)/pm.width(),(avail.height()-34)/pm.height(),1.0) if fit else 1.0
-        final_scale=fit_scale*zoom
-        if final_scale<=0: final_scale=1
-        pm=pm.scaled(int(pm.width()*final_scale),int(pm.height()*final_scale),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation)
-        self.scale_pdf=pm.width()/page.rect.width
-        bg=self.scene().addPixmap(pm); bg.setZValue(0)
-        self.scene().setSceneRect(QRectF(0,0,pm.width(),pm.height()))
-        self._elements=pdf.elementos(index)
-        if hasattr(self, 'ocr_elements'):
-            self._elements['textos'].extend(self.ocr_elements.get(index, []))
-        for el in self._elements['textos']+self._elements['imagens']:
-            item=ElementoItem(el,self.scale_pdf); self.scene().addItem(item)
-        self.resetTransform(); self.centerOn(bg)
-    def selected_element(self):
-        selected=self.scene().selectedItems()
-        return selected[0].element if selected and hasattr(selected[0],'element') else None
-    def mousePressEvent(self,event):
-        super().mousePressEvent(event); self.elementSelected.emit(self.selected_element())
-    def dragEnterEvent(self,event):
-        if event.mimeData().hasUrls() and any(u.isLocalFile() for u in event.mimeData().urls()): event.acceptProposedAction()
-        else: event.ignore()
-    def dragMoveEvent(self,event): event.acceptProposedAction()
-    def dropEvent(self,event):
-        if not event.mimeData().hasUrls(): return
-        urls=[u for u in event.mimeData().urls() if u.isLocalFile()]
-        if not urls: return
-        pos=self.mapToScene(event.position().toPoint()); x,y=pos.x()/self.scale_pdf,pos.y()/self.scale_pdf
-        # Prefer image under pointer; if no image, create a new photo frame.
-        target=None
-        for el in self._elements['imagens']:
-            r=fitz.Rect(el['rect'])
-            if r.contains(fitz.Point(x,y)): target=el; break
-        if target is None:
-            for el in self._elements['textos']:
-                if fitz.Rect(el['rect']).contains(fitz.Point(x,y)):
-                    target=el; break
-        self.imageDropped.emit(urls[0].toLocalFile(), {'target':target,'x':x,'y':y})
-        event.acceptProposedAction()
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.pdf = None
+        self.zoom = 1.0
+        self.ajustar_largura = True
+        self.largura_viewport = 800
+        self.escala_base = 1.0
+        self.tamanhos = []
+        self.topos = []
+        self._cache = OrderedDict()
+        self._cache_max = 6
+        self.setMinimumSize(1, 1)
+        self.setAutoFillBackground(False)
+
+    @property
+    def escala(self):
+        return self.escala_base * self.zoom
+
+    def definir_documento(self, pdf, largura_viewport: int):
+        self.pdf = pdf
+        self.largura_viewport = max(200, largura_viewport)
+        self.tamanhos = [pdf.tamanho_pagina(i) for i in range(pdf.paginas)]
+        self._cache.clear()
+        self.zoom = 1.0
+        self.ajustar_largura = True
+        self._recalcular()
+
+    def definir_largura_viewport(self, largura: int):
+        largura = max(200, largura)
+        if largura == self.largura_viewport:
+            return
+        self.largura_viewport = largura
+        if self.ajustar_largura:
+            self._recalcular()
+
+    def definir_zoom(self, zoom: float, ajustar: bool = False):
+        self.ajustar_largura = ajustar
+        self.zoom = 1.0 if ajustar else max(0.25, min(4.0, zoom))
+        self._cache.clear()
+        self._recalcular()
+
+    def _recalcular(self):
+        if not self.tamanhos:
+            self.setFixedSize(max(200, self.largura_viewport), 300)
+            self.update()
+            return
+        max_largura = max(w for w, _ in self.tamanhos)
+        self.escala_base = max(0.1, (self.largura_viewport - self.MARGEM * 2) / max_largura)
+        scale = self.escala
+        self.topos = []
+        y = self.MARGEM
+        for _, height in self.tamanhos:
+            self.topos.append(y)
+            y += height * scale + self.ESPACO
+        height_total = max(300, int(y + self.MARGEM - self.ESPACO))
+        width_total = max(self.largura_viewport, int(max_largura * scale + self.MARGEM * 2))
+        self.setFixedSize(width_total, height_total)
+        self.update()
+
+    def topo_pagina(self, index: int) -> int:
+        if not self.topos:
+            return 0
+        return int(self.topos[max(0, min(index, len(self.topos)-1))])
+
+    def indice_pagina_em(self, y: float) -> int:
+        if not self.topos:
+            return 0
+        current = 0
+        for i, top in enumerate(self.topos):
+            if top <= y:
+                current = i
+            else:
+                break
+        return current
+
+    def _pixmap_pagina(self, index: int, page_rect: QRectF) -> QPixmap:
+        # Renderiza em resolução superior à tela para manter texto legível no zoom.
+        render_scale = min(3.0, max(0.6, self.escala * 1.45))
+        key = (index, round(render_scale, 2))
+        if key in self._cache:
+            self._cache.move_to_end(key)
+            return self._cache[key]
+        pix = self.pdf.renderizar_pixmap(index, render_scale)
+        image = QImage(pix.samples, pix.width, pix.height, pix.stride, QImage.Format.Format_RGB888).copy()
+        result = QPixmap.fromImage(image)
+        self._cache[key] = result
+        while len(self._cache) > self._cache_max:
+            self._cache.popitem(last=False)
+        return result
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(event.rect(), QColor('#e8edf3'))
+        if not self.pdf:
+            painter.setPen(QColor('#687386'))
+            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, 'Abra um PDF para visualizar')
+            return
+        clip_top = event.rect().top()
+        clip_bottom = event.rect().bottom()
+        scale = self.escala
+        for index, ((page_width, page_height), top) in enumerate(zip(self.tamanhos, self.topos)):
+            w, h = page_width * scale, page_height * scale
+            if top + h < clip_top or top > clip_bottom:
+                continue
+            x = (self.width() - w) / 2
+            page_rect = QRectF(x, top, w, h)
+            painter.fillRect(page_rect.translated(2, 3), QColor(0, 0, 0, 35))
+            painter.fillRect(page_rect, Qt.GlobalColor.white)
+            painter.setPen(QPen(QColor('#cbd2dc'), 1))
+            painter.drawRect(page_rect)
+            pixmap = self._pixmap_pagina(index, page_rect)
+            painter.drawPixmap(page_rect, pixmap, QRectF(pixmap.rect()))
+            painter.setPen(QColor('#718096'))
+            painter.drawText(QRectF(x, top + h + 2, w, 15), Qt.AlignmentFlag.AlignCenter, f'Página {index + 1}')
+        painter.end()

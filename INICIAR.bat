@@ -6,7 +6,7 @@ set "ROOT=%~dp0"
 set "VENV=%ROOT%.venv"
 
 echo ================================================
-echo    Editor de Portfolios Escolares em PDF
+echo    Visualizador de PDFs
 echo ================================================
 
 if not exist "%VENV%\Scripts\python.exe" (
