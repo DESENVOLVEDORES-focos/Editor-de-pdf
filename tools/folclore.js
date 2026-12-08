@@ -66,27 +66,13 @@ const PAGE_FOLCLORE = {
 };
 
 const PAGE_FOLCLORE_2 = {
-  kicker: 'Registros da atividade',
-  title: 'O Boitatá de cada criança',
-  intro:
-    'Cada desenho trouxe um Boitatá diferente: a serpente de fogo, as chamas e a natureza ' +
-    'ao redor, do jeito que a criança imaginou. O resultado ficou exposto na sala, colorindo ' +
-    'o folclore da turma.',
+  // continuação da atividade: nenhuma explicação nova, apenas as fotografias
+  title: 'Nossa atividade na prática!',
   photos: [
-    {
-      file: '28-folclore-boitata-verde.png',
-      caption: 'A natureza ao redor do Boitatá',
-    },
-    {
-      file: '29-folclore-boitata-sala.png',
-      caption: 'A turma criando as suas serpentes de fogo',
-    },
-    {
-      file: '30-folclore-boitata-estojo.png',
-      caption: 'O Boitatá entre os lápis de cor',
-    },
+    { file: '28-folclore-boitata-verde.png' },
+    { file: '29-folclore-boitata-sala.png' },
+    { file: '30-folclore-boitata-estojo.png' },
   ],
-  closing: 'Recontar uma lenda é manter viva a nossa cultura — e a turma fez isso com cor.',
   footer: 'Turma do Integral 2 · Folclore',
   footerRight: 'cultura popular',
 };
@@ -318,89 +304,89 @@ function drawPageFolclore2(ctx, W, H) {
   drawPageBackground(ctx, W, H);
   drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Folclore', 9);
 
-  drawFlame(ctx, pad + 22, 104, 1.1, hexToRgba(C.sun, 0.5), hexToRgba(C.terra, 0.4));
-  drawBoitataMotif(ctx, W - pad - 40, 104, 1.0, hexToRgba(C.forest, 0.45), hexToRgba(C.terra, 0.5));
-  drawSparkle(ctx, pad + 58, 148, 0.4, hexToRgba(C.sun, 0.8));
-  drawSparkle(ctx, W - pad - 52, 146, 0.34, hexToRgba(C.terra, 0.5));
+  // decoração discreta de folclore, só nas margens
+  drawFlame(ctx, pad + 20, 104, 1.0, hexToRgba(C.sun, 0.45), hexToRgba(C.terra, 0.38));
+  drawBoitataMotif(ctx, W - pad - 40, 104, 0.95, hexToRgba(C.forest, 0.42), hexToRgba(C.terra, 0.45));
+  drawSparkle(ctx, pad + 56, 146, 0.36, hexToRgba(C.sun, 0.7));
+  drawSparkle(ctx, W - pad - 50, 144, 0.3, hexToRgba(C.terra, 0.45));
 
-  const afterTitle = drawTitleBlock(ctx, W, pad, {
-    kicker: PAGE_FOLCLORE_2.kicker,
-    title: PAGE_FOLCLORE_2.title,
-    subtitle: 'serpente de fogo, chamas e cor',
-  });
-
-  const introBottom = drawParagraph(
-    ctx,
-    PAGE_FOLCLORE_2.intro,
-    pad + 62,
-    afterTitle + 10,
-    W - pad * 2 - 124,
-    {
-      font: '9.6px F6',
-      color: C.forestSoft,
-      lineHeight: 15.4,
-      align: 'center',
-    }
-  );
-
-  drawOrnament(ctx, W, introBottom + 12);
-
-  // composição editorial: uma foto grande à direita e duas empilhadas à esquerda
-  const frame = 5;
-  const photosTop = 372;
-  const leftW = 148;
-  const rightW = 244;
-  const leftH = 186;
-
-  const leftPhotos = [PAGE_FOLCLORE_2.photos[0], PAGE_FOLCLORE_2.photos[1]];
-  leftPhotos.forEach((photo, i) => {
-    drawPhotoBlock(ctx, photo, photosTop + i * (leftH + 30), {
-      height: leftH,
-      maxWidth: leftW,
-      bottomLimit: 792,
-      caption: photo.caption,
-      centerX: pad + frame + leftW / 2,
-      captionFont: '6.4px J6',
-      captionLines: 1,
-      frame,
-    });
-  });
-
-  // foto grande à direita
-  const rightInfo = imageSize(PAGE_FOLCLORE_2.photos[2].file);
-  const rightH = (rightInfo.height / rightInfo.width) * rightW;
-  drawPhotoBlock(ctx, PAGE_FOLCLORE_2.photos[2], photosTop + 4, {
-    height: rightH,
-    maxWidth: rightW,
-    bottomLimit: 772,
-    caption: PAGE_FOLCLORE_2.photos[2].caption,
-    centerX: W - pad - frame - rightW / 2,
-    captionFont: '6.8px J6',
-    captionLines: 1,
-    frame,
-  });
-
-  // encerramento da atividade
-  const closeY = 806;
+  // identificação curta, em itálico, entre dois fios finos
+  const titleY = 116;
   ctx.save();
   ctx.textAlign = 'center';
-  ctx.font = '9.4px F6I';
-  ctx.fillStyle = C.forestSoft;
-  const closingW = ctx.measureText(PAGE_FOLCLORE_2.closing).width;
-  ctx.fillText(PAGE_FOLCLORE_2.closing, W / 2, closeY);
-  ctx.strokeStyle = hexToRgba(C.terra, 0.32);
+  ctx.font = '17px F9';
+  const size = 17;
+  ctx.fillStyle = C.forest;
+  ctx.fillText(PAGE_FOLCLORE_2.title, W / 2, titleY);
+  const tw = ctx.measureText(PAGE_FOLCLORE_2.title).width;
+
+  // traço terracota sob o título
+  ctx.globalAlpha = 0.5;
+  ctx.strokeStyle = C.terra;
+  ctx.lineCap = 'round';
+  ctx.lineWidth = size * 0.035;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - tw / 2 + tw * 0.08, titleY + size * 0.15);
+  ctx.bezierCurveTo(
+    W / 2 - tw * 0.15, titleY + size * 0.22,
+    W / 2 + tw * 0.1, titleY + size * 0.23,
+    W / 2 + tw / 2 - tw * 0.06, titleY + size * 0.16
+  );
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // fios laterais
+  ctx.strokeStyle = hexToRgba(C.terra, 0.3);
   ctx.lineWidth = 0.7;
   ctx.beginPath();
-  ctx.moveTo(W / 2 - closingW / 2 - 30, closeY - 3);
-  ctx.lineTo(W / 2 - closingW / 2 - 9, closeY - 3);
-  ctx.moveTo(W / 2 + closingW / 2 + 9, closeY - 3);
-  ctx.lineTo(W / 2 + closingW / 2 + 30, closeY - 3);
+  ctx.moveTo(W / 2 - tw / 2 - 14, titleY - 5);
+  ctx.lineTo(W / 2 - tw / 2 - 38, titleY - 5);
+  ctx.moveTo(W / 2 + tw / 2 + 14, titleY - 5);
+  ctx.lineTo(W / 2 + tw / 2 + 38, titleY - 5);
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.restore();
 
-  drawLeaf(ctx, pad - 20, 420, 0.9, 0.5, hexToRgba(C.forest, 0.2));
-  drawLeaf(ctx, W - pad + 16, 560, 0.85, -0.55, hexToRgba(C.sage, 1));
+  /* ---------------- composição fotográfica (só imagens) ---------------- */
+  const frame = 5.2;
+  const tourTop = 146;
+  const bottomLimit = 782;
+
+  // a) registro amplo no topo — ocupa quase toda a largura útil
+  const wideW = 292;
+  const wideInfo = imageSize(PAGE_FOLCLORE_2.photos[1].file);
+  const wideBottom = drawPhotoBlock(ctx, PAGE_FOLCLORE_2.photos[1], tourTop, {
+    height: (wideInfo.height / wideInfo.width) * wideW,
+    maxWidth: wideW,
+    bottomLimit,
+    centerX: W / 2,
+    frame,
+  });
+
+  // b) dois retratos lado a lado, logo abaixo
+  const tallH = 238;
+  const gap = 30;
+  const widths = [PAGE_FOLCLORE_2.photos[0], PAGE_FOLCLORE_2.photos[2]].map((p) => {
+    const info = imageSize(p.file);
+    return (info.width / info.height) * tallH;
+  });
+  const total = widths.reduce((acc, w) => acc + w + frame * 2, 0) + gap;
+  let cursor = W / 2 - total / 2;
+  [PAGE_FOLCLORE_2.photos[0], PAGE_FOLCLORE_2.photos[2]].forEach((photo, i) => {
+    const blockW = widths[i] + frame * 2;
+    drawPhotoBlock(ctx, photo, wideBottom + 10, {
+      height: tallH,
+      maxWidth: widths[i],
+      bottomLimit,
+      centerX: cursor + blockW / 2,
+      frame,
+    });
+    cursor += blockW + gap;
+  });
+
+  // folhinhas discretas
+  drawLeaf(ctx, pad - 20, tourTop + 90, 0.9, 0.5, hexToRgba(C.forest, 0.2));
+  drawLeaf(ctx, W - pad + 16, tourTop + 250, 0.85, -0.55, hexToRgba(C.sage, 1));
 
   drawPageFooter(ctx, W, H, pad, PAGE_FOLCLORE_2.footer, PAGE_FOLCLORE_2.footerRight);
 }
