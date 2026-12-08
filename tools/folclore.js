@@ -3,11 +3,12 @@
  * Página 8 do portfólio — "ATIVIDADE DE FOLCLORE".
  *
  * Atividade independente, anterior à confecção do pião. A turma trabalhou o
- * Saci-Pererê: desenho, pintura e recorte em papel, com a turma reunida em volta
- * das mesas. As fotografias são as protagonistas e entram inteiras, na proporção
+ * Boitatá, a grande serpente de fogo do folclore brasileiro: desenho, pintura e
+ * recorte em papel, com a turma reunida em volta das mesas. As fotografias são as protagonistas e entram inteiras, na proporção
  * original, emolduradas — sem recorte, distorção ou retoque.
  *
- * Decoração: redemoinho do Saci, estrelinhas e folhinhas — discreta, nas margens.
+ * Decoração: labaredas e a serpente de fogo, sempre na mesma paleta — discreta,
+ * nas margens, sem nenhum elemento de outros personagens folclóricos.
  */
 const {
   C,
@@ -34,30 +35,30 @@ const {
 /* -------------------------------- textos -------------------------------- */
 
 const TEXTO_FOLCLORE =
-  'Mergulhando no universo do folclore brasileiro, a turma conheceu o Saci-Pererê e ' +
-  'outras lendas que atravessam gerações. Em rodas de conversa, as crianças ouviram as ' +
-  'histórias, descobriram os personagens da nossa cultura popular e, com lápis de cor, ' +
-  'papel e muita imaginação, deram vida ao seu próprio Saci: o gorro vermelho, o ' +
-  'redemoinho e o jeito travesso de quem adora uma travessura.';
+  'Mergulhando no universo do folclore brasileiro, a turma conheceu o Boitatá, a grande ' +
+  'serpente de fogo que, segundo a lenda, protege os campos e as matas. Em rodas de ' +
+  'conversa, as crianças ouviram as histórias, descobriram os personagens da nossa cultura ' +
+  'popular e, com lápis de cor, papel e muita imaginação, deram vida ao seu próprio ' +
+  'Boitatá: o corpo de serpente, as chamas em volta e o brilho que ilumina a noite.';
 
 const PAGE_FOLCLORE = {
   kicker: 'Projeto · folclore e cultura popular',
   title: 'Folclore',
   subtitle: 'lendas, histórias e imaginação',
-  lead: 'O Saci-Pererê saiu das histórias e ganhou as cores da turma.',
+  lead: 'O Boitatá saiu das histórias e ganhou as cores da turma.',
   text: TEXTO_FOLCLORE,
   photos: [
     {
       file: '31-folclore-menina-colorindo.png',
-      caption: 'Colorindo o Saci com atenção e capricho',
+      caption: 'Colorindo o Boitatá com atenção e capricho',
     },
     {
-      file: '26-folclore-saci-mesa.png',
-      caption: 'O Saci desenhado pela turma',
+      file: '26-folclore-boitata-mesa.png',
+      caption: 'O Boitatá desenhado pela turma',
     },
     {
-      file: '27-folclore-saci-vermelho.png',
-      caption: 'Gorro vermelho e redemoinho',
+      file: '27-folclore-boitata-vermelho.png',
+      caption: 'Serpente de fogo e chamas',
     },
   ],
   footer: 'Turma do Integral 2 · Folclore',
@@ -66,22 +67,23 @@ const PAGE_FOLCLORE = {
 
 const PAGE_FOLCLORE_2 = {
   kicker: 'Registros da atividade',
-  title: 'O Saci de cada criança',
+  title: 'O Boitatá de cada criança',
   intro:
-    'Cada desenho trouxe um Saci diferente: o gorro vermelho, o redemoinho e o cenário ' +
-    'que a criança imaginou. O resultado ficou exposto na sala, colorindo o folclore da turma.',
+    'Cada desenho trouxe um Boitatá diferente: a serpente de fogo, as chamas e a natureza ' +
+    'ao redor, do jeito que a criança imaginou. O resultado ficou exposto na sala, colorindo ' +
+    'o folclore da turma.',
   photos: [
     {
-      file: '28-folclore-saci-verde.png',
-      caption: 'O cenário imaginado pela criança',
+      file: '28-folclore-boitata-verde.png',
+      caption: 'A natureza ao redor do Boitatá',
     },
     {
-      file: '29-folclore-saci-sala.png',
-      caption: 'A turma criando os personagens',
+      file: '29-folclore-boitata-sala.png',
+      caption: 'A turma criando as suas serpentes de fogo',
     },
     {
-      file: '30-folclore-saci-estojo.png',
-      caption: 'O Saci entre os lápis de cor',
+      file: '30-folclore-boitata-estojo.png',
+      caption: 'O Boitatá entre os lápis de cor',
     },
   ],
   closing: 'Recontar uma lenda é manter viva a nossa cultura — e a turma fez isso com cor.',
@@ -91,70 +93,112 @@ const PAGE_FOLCLORE_2 = {
 
 /* ------------------------- elementos decorativos ------------------------- */
 
-/** redemoinho do Saci: espiral com tracinhos de vento */
-function drawWhirlwind(ctx, x, y, s, color, accent) {
+/**
+ * Labareda do Boitatá: chama estilizada, com uma língua interna mais clara.
+ * Desenhada em vetor — nada de fumaça, gorro ou cachimbo.
+ */
+function drawFlame(ctx, x, y, s, color, inner) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 0.9;
-  ctx.lineCap = 'round';
+  // chama externa
   ctx.beginPath();
-  for (let i = 0; i <= 70; i++) {
-    const t = i / 70;
-    const a = t * Math.PI * 3.2;
-    const r = 0.9 + t * 8.5;
-    const px = Math.cos(a) * r;
-    const py = Math.sin(a) * r * 0.72;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-  // tracinhos de vento saindo da espiral
-  ctx.strokeStyle = accent || color;
-  ctx.lineWidth = 0.75;
-  for (let k = 0; k < 3; k++) {
-    const yy = -3 + k * 3.4;
+  ctx.moveTo(0, -9.5);
+  ctx.bezierCurveTo(3.2, -5.4, 5.4, -3.2, 5.4, 0.6);
+  ctx.bezierCurveTo(5.4, 4.4, 2.9, 7.2, 0, 7.2);
+  ctx.bezierCurveTo(-2.9, 7.2, -5.4, 4.4, -5.4, 0.6);
+  ctx.bezierCurveTo(-5.4, -2.6, -2.4, -4.6, 0, -9.5);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  // língua interna
+  if (inner) {
     ctx.beginPath();
-    ctx.moveTo(9 + k * 0.8, yy);
-    ctx.lineTo(13.4 + k * 1.2, yy - 0.5);
+    ctx.moveTo(0, -2.6);
+    ctx.bezierCurveTo(1.9, 0.2, 3.1, 1.6, 3.1, 3.4);
+    ctx.bezierCurveTo(3.1, 5.5, 1.7, 6.8, 0, 6.8);
+    ctx.bezierCurveTo(-1.7, 6.8, -3.1, 5.5, -3.1, 3.4);
+    ctx.bezierCurveTo(-3.1, 1.6, -1.8, 0.4, 0, -2.6);
+    ctx.closePath();
+    ctx.fillStyle = inner;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/**
+ * Serpente de fogo — o Boitatá. Corpo ondulado com escamas sugeridas e uma
+ * crista de chamas ao longo do dorso. Sem qualquer traço antropomórfico.
+ */
+function drawBoitata(ctx, x, y, s, body, flame, scale2) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+
+  // crista de chamas atrás do corpo
+  for (let i = 0; i < 5; i++) {
+    const fx = -7.4 + i * 3.7;
+    const fy = -2.2 - Math.sin((i / 4) * Math.PI) * 2.4;
+    drawFlame(ctx, fx, fy, 0.42 + (i % 2) * 0.1, flame, 'rgba(239, 182, 75, 0.95)');
+  }
+
+  // corpo ondulado — passa desenhando duas vezes para firmar a cor
+  for (const fator of [1, 0.72]) {
+    ctx.beginPath();
+    ctx.moveTo(-10.5, 3.4);
+    ctx.bezierCurveTo(-6.5, -1.6, -3.2, 4.2, 1.2, 0.4);
+    ctx.bezierCurveTo(4.6, -2.6, 7.4, 1.4, 10.6, -1.2);
+    ctx.strokeStyle = body;
+    ctx.lineWidth = 3.2 * fator;
+    ctx.lineCap = 'round';
     ctx.stroke();
   }
-  ctx.restore();
-}
 
-/** gorro do Saci — pequeno motivo para o cabeçalho */
-function drawSaciHat(ctx, x, y, s, color, band) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
-  // cone inclinado
+  // linha clara no dorso deixa a serpente legível
   ctx.beginPath();
-  ctx.moveTo(-4.2, 3.4);
-  ctx.quadraticCurveTo(-1.6, -1.2, 3.6, -6.4);
-  ctx.quadraticCurveTo(3.2, -1.4, 4.2, 3.4);
+  ctx.moveTo(-9.6, 2.6);
+  ctx.bezierCurveTo(-6.2, -1.0, -3.2, 3.4, 1.2, -0.4);
+  ctx.bezierCurveTo(4.4, -2.9, 7.2, 0.8, 10.0, -1.6);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+  ctx.lineWidth = 0.85;
+  ctx.stroke();
+
+  // cabeça
+  ctx.beginPath();
+  ctx.moveTo(9.4, -3.4);
+  ctx.quadraticCurveTo(12.4, -5.2, 14.6, -3.0);
+  ctx.quadraticCurveTo(13.6, -0.4, 11.2, -0.2);
+  ctx.quadraticCurveTo(9.4, -1.2, 9.4, -3.4);
   ctx.closePath();
-  ctx.fillStyle = hexToRgba(color, 0.92);
+  ctx.fillStyle = body;
   ctx.fill();
-  ctx.strokeStyle = hexToRgba(C.forest, 0.32);
-  ctx.lineWidth = 0.5;
-  ctx.stroke();
-  // pompom
+
+  // olho
   ctx.beginPath();
-  ctx.arc(3.9, -6.8, 1.5, 0, Math.PI * 2);
-  ctx.fillStyle = hexToRgba(band, 0.95);
+  ctx.arc(12.1, -2.7, 0.62, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(30, 75, 62, 0.8)';
   ctx.fill();
-  // base
-  ctx.beginPath();
-  ctx.moveTo(-5.2, 3.6);
-  ctx.lineTo(5.2, 3.6);
-  ctx.strokeStyle = hexToRgba(color, 0.95);
-  ctx.lineWidth = 1.1;
-  ctx.stroke();
+
+  // língua de fogo na ponta
+  drawFlame(ctx, 14.4, -3.6, 0.3, flame, null);
+
+  // escamas discretas ao longo do corpo
+  if (scale2) {
+    ctx.fillStyle = scale2;
+    [[-7.2, 2.2], [-3.4, 1.6], [0.6, 0.6], [4.4, -0.4], [7.8, -1.0]].forEach(([px, py]) => {
+      ctx.beginPath();
+      ctx.arc(px, py, 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
   ctx.restore();
 }
 
-/* ---------------------------- grade de fotos ---------------------------- */
+/** motivo do cabeçalho: uma pequena serpente de fogo */
+function drawBoitataMotif(ctx, x, y, s, body, flame) {
+  drawBoitata(ctx, x, y, s, body, flame, C.terra);
+}
 
 /* ------------------------------ página 8 -------------------------------- */
 
@@ -170,8 +214,8 @@ function drawFolcloreOpening(ctx, W, pad, page, pageNumber) {
   drawPageBackground(ctx, W, 841.89);
   drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Folclore', pageNumber);
 
-  drawWhirlwind(ctx, pad + 22, 104, 0.95, hexToRgba(C.forest, 0.24), hexToRgba(C.terra, 0.5));
-  drawSaciHat(ctx, W - pad - 20, 102, 1.0, hexToRgba(C.terra, 0.55), hexToRgba(C.sun, 0.9));
+  drawFlame(ctx, pad + 22, 104, 1.15, hexToRgba(C.sun, 0.55), hexToRgba(C.terra, 0.45));
+  drawBoitataMotif(ctx, W - pad - 40, 106, 1.05, hexToRgba(C.forest, 0.5), hexToRgba(C.terra, 0.55));
   drawSparkle(ctx, pad + 60, 148, 0.42, hexToRgba(C.sun, 0.85));
   drawSparkle(ctx, W - pad - 54, 148, 0.36, hexToRgba(C.terra, 0.55));
 
@@ -274,15 +318,15 @@ function drawPageFolclore2(ctx, W, H) {
   drawPageBackground(ctx, W, H);
   drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Folclore', 9);
 
-  drawWhirlwind(ctx, pad + 22, 104, 0.9, hexToRgba(C.forest, 0.22), hexToRgba(C.terra, 0.45));
-  drawSaciHat(ctx, W - pad - 20, 102, 0.92, hexToRgba(C.terra, 0.5), hexToRgba(C.sun, 0.85));
+  drawFlame(ctx, pad + 22, 104, 1.1, hexToRgba(C.sun, 0.5), hexToRgba(C.terra, 0.4));
+  drawBoitataMotif(ctx, W - pad - 40, 104, 1.0, hexToRgba(C.forest, 0.45), hexToRgba(C.terra, 0.5));
   drawSparkle(ctx, pad + 58, 148, 0.4, hexToRgba(C.sun, 0.8));
   drawSparkle(ctx, W - pad - 52, 146, 0.34, hexToRgba(C.terra, 0.5));
 
   const afterTitle = drawTitleBlock(ctx, W, pad, {
     kicker: PAGE_FOLCLORE_2.kicker,
     title: PAGE_FOLCLORE_2.title,
-    subtitle: 'gorro vermelho, redemoinho e cor',
+    subtitle: 'serpente de fogo, chamas e cor',
   });
 
   const introBottom = drawParagraph(

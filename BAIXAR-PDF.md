@@ -17,8 +17,8 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 5 | Cuidar do que sentimos · cuidado com as emoções — texto das emoções e, por último, a foto da turma encerrando o projeto |
 | 6 | Semana do Brincar · Jogo da Velha — texto da atividade e as três fotos das duplas |
 | 7 | Semana do Brincar · Bingo do Alfabeto — seção própria, texto integral e as três fotos do bingo |
-| 8 | Folclore · lendas e cultura popular — atividade do Saci-Pererê, com texto e fotos |
-| 9 | Folclore · o Saci de cada criança — registros dos desenhos e encerramento da atividade |
+| 8 | Folclore · lendas e cultura popular — atividade do Boitatá (serpente de fogo) |
+| 9 | Folclore · o Boitatá de cada criança — registros dos desenhos e encerramento |
 | 10 | Confecção do Pião Folclórico — última atividade da sequência de folclore |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no

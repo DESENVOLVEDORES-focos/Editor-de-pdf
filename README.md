@@ -137,7 +137,7 @@ tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
 tools/cuidando.js      páginas 4 e 5 — Projeto Cuidando de Mim
 tools/brincar.js       páginas 6 e 7 — Semana do Brincar (jogo da velha e bingo do alfabeto)
-tools/folclore.js      páginas 8 e 9 — Folclore (Saci-Pererê)
+tools/folclore.js      páginas 8 e 9 — Folclore (Boitatá)
 tools/piao.js          página 10 — Confecção do Pião Folclórico
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
