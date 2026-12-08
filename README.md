@@ -18,14 +18,27 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, uma página, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 3 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~130 KB |
+| Tamanho | ~970 KB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 1 página, 0 anotações/links, 5 fontes embutidas, nenhum
-`/JavaScript`, `/AcroForm` ou `/OpenAction`.
+Conferência do PDF: 3 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+`/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
+original (900 × 1600 e 1125 × 1385), sem recorte nem recompressão.
+
+## Páginas
+
+1. **Capa** — PORTFÓLIO · TURMA DO INTEGRAL 2 · professora Maria José Amaral Ferreira.
+2. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
+   original completo e as primeiras fotografias (o painel em destaque).
+3. **Laços que a turma construiu** — continuidade fotográfica (grade de 4), legendas
+   e encerramento delicado da atividade.
+
+As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
+alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
+suave, nas páginas 2 e 3.
 
 ## O que a capa traz
 

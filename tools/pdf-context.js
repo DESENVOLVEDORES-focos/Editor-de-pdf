@@ -639,7 +639,23 @@ class PdfContext {
     return null;
   }
 
-  drawImage() {}
+  /**
+   * Desenha uma fotografia. `image` é o objeto do canvas (SKIA); o PDFKit
+   * precisa do caminho do arquivo ou de um buffer — usamos o buffer original,
+   * então as fotos entram exatamente como foram enviadas.
+   */
+  drawImage(image, x, y, w, h) {
+    const doc = this.doc;
+    const source = image && image.__source;
+    if (!source) return;
+    const px = this._pt(x, y);
+    doc.save();
+    doc.image(source, px.x, px.y, {
+      width: Math.abs(this.m.a * w),
+      height: Math.abs(this.m.d * h),
+    });
+    doc.restore();
+  }
 
   clip() {}
 }
