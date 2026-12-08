@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Gera o PDF do portfólio: capa + páginas da atividade "Árvore da Amizade".
+ * Gera o PDF do portfólio: capa + Árvore da Amizade + Projeto Cuidando de Mim.
  *
  *   node tools/build-pdf.js        -> assets/portfolio-capa.pdf
  *
@@ -14,7 +14,7 @@ const path = require('path');
 const { PdfContext, PDFDocument, FONT_DATA } = require('./pdf-context');
 const { drawCover, CONTENT } = require('./cover');
 const { loadPageImages, drawPage2, drawPage3 } = require('./atividade');
-const { loadPage4Images, drawPage4 } = require('./cuidando');
+const { loadPage4Images, drawPage4, drawPage5 } = require('./cuidando');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -24,7 +24,8 @@ const PAGES = [
   { name: 'capa', draw: (ctx, w, h) => drawCover(ctx, w, h) },
   { name: 'árvore da amizade — abertura', draw: (ctx, w, h) => drawPage2(ctx, w, h) },
   { name: 'árvore da amizade — registros', draw: (ctx, w, h) => drawPage3(ctx, w, h) },
-  { name: 'projeto cuidando de mim', draw: (ctx, w, h) => drawPage4(ctx, w, h) },
+  { name: 'cuidando de mim — corpo', draw: (ctx, w, h) => drawPage4(ctx, w, h) },
+  { name: 'cuidando de mim — emoções', draw: (ctx, w, h) => drawPage5(ctx, w, h) },
 ];
 
 function buildPdf(file) {
