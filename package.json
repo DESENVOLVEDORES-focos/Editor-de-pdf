@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-integral-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio — Turma do Integral 2: capa em PDF e página inicial do site.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node tools/build-cover.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "pdfkit": "^0.15.1"
+  }
+}
