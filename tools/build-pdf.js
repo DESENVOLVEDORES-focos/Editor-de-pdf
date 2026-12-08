@@ -18,6 +18,7 @@ const { loadPage4Images, drawPage4, drawPage5 } = require('./cuidando');
 const { loadBrincarImages, drawPage6, drawPage7 } = require('./brincar');
 const { loadPiaoImages, drawPage8 } = require('./piao');
 const { loadFolcloreImages, drawPageFolclore, drawPageFolclore2 } = require('./folclore');
+const { loadSetembroImages, drawPageSetembro } = require('./setembro');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -32,8 +33,9 @@ const PAGES = [
   { name: 'semana do brincar — jogo da velha', draw: (ctx, w, h) => drawPage6(ctx, w, h) },
   { name: 'semana do brincar — bingo do alfabeto', draw: (ctx, w, h) => drawPage7(ctx, w, h) },
   { name: 'folclore — lendas e cultura popular', draw: (ctx, w, h) => drawPageFolclore(ctx, w, h) },
-  { name: 'folclore — o saci de cada criança', draw: (ctx, w, h) => drawPageFolclore2(ctx, w, h) },
+  { name: 'folclore — continuação (Nossa atividade na prática!)', draw: (ctx, w, h) => drawPageFolclore2(ctx, w, h) },
   { name: 'confecção do pião folclórico', draw: (ctx, w, h) => drawPage8(ctx, w, h) },
+  { name: '7 de setembro — cobra-ilhoa', draw: (ctx, w, h) => drawPageSetembro(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -48,7 +50,7 @@ function buildPdf(file) {
         Author: 'Turma do Integral 2',
         Subject: 'Portfólio escolar — Árvore da Amizade, Cuidando de Mim e Semana do Brincar',
         Keywords:
-          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo do alfabeto; pião folclórico; folclore; saci pererê; cultura popular',
+          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo do alfabeto; pião folclórico; folclore; boitatá; cultura popular; 7 de setembro; cobra-ilhoa; fauna brasileira; animais em extinção',
         Creator: 'Turma do Integral 2',
         Producer: 'Turma do Integral 2',
       },
@@ -82,6 +84,7 @@ function buildPdf(file) {
   await loadPage4Images();
   await loadBrincarImages();
   await loadFolcloreImages();
+  await loadSetembroImages();
   await loadPiaoImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);

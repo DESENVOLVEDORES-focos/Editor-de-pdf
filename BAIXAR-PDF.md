@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 10 páginas A4, ~19 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 11 páginas A4, ~25 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 
@@ -20,6 +20,7 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 8 | Folclore · lendas e cultura popular — atividade do Boitatá (serpente de fogo) |
 | 9 | Folclore · continuação — "Nossa atividade na prática!", só as fotografias da atividade |
 | 10 | Confecção do Pião Folclórico — última atividade da sequência de folclore |
+| 11 | 7 de Setembro · Cobra-Ilhoa — desfile cívico e preservação da fauna brasileira |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no
 tamanho original e as fontes embutidas — pronto para abrir, imprimir e compartilhar.
