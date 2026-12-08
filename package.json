@@ -2,14 +2,12 @@
   "name": "portfolio-integral-2",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfólio — Turma do Integral 2: capa em PDF e página inicial do site.",
+  "description": "Capa do portfólio escolar da Turma do Integral 2 — entrega final em PDF estático.",
+  "main": "assets/portfolio-capa.pdf",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "build": "node tools/build-cover.js"
+    "build": "node tools/build-pdf.js"
   },
-  "dependencies": {
-    "@napi-rs/canvas": "^0.1.65",
-    "pdfkit": "^0.15.1"
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.100"
   }
 }

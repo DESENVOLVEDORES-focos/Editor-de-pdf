@@ -1,80 +1,58 @@
 # Portfólio — Turma do Integral 2
 
-Capa de apresentação do portfólio escolar da **Turma do Integral 2**, professora
-**Maria José Amaral Ferreira** — em duas versões:
+**Entrega: um único arquivo — [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf).**
 
-- **PDF A4** (`assets/portfolio-capa.pdf`) — pronto para imprimir ou entregar.
-- **Página inicial do site** (`index.html`) — o mesmo visual da capa, responsivo,
-  com animações suaves e o botão "Entrar no portfólio".
+Capa de apresentação do portfólio escolar da Turma do Integral 2, professora
+**Maria José Amaral Ferreira**. Uma página A4, pronta para visualizar, imprimir
+ou compartilhar.
 
-## Arquivos
+## Sobre o arquivo
 
-```
-index.html                     página inicial (capa do site)
-styles.css                     identidade visual, animações e responsividade
-app.js                         interações (botão, parallax discreto, aviso)
-assets/portfolio-capa.pdf      capa em PDF A4 (595 × 842 pt)
-assets/portfolio-capa.png      capa em imagem 4x (preview e redes sociais)
-assets/favicon.svg             ícone do site
-assets/fonts/                  Fraunces, Plus Jakarta Sans e Caveat (licença OFL)
-tools/cover.js                 desenho da capa (fonte única do layout do PDF)
-tools/build-cover.js           gera o PNG e o PDF a partir de tools/cover.js
-server.js                      servidor estático para desenvolvimento
-```
-
-## Como rodar o site
-
-```bash
-npm install
-npm run dev          # http://localhost:3000
-```
-
-## Como regerar o PDF
-
-Depois de editar textos, cores ou posições em `tools/cover.js`:
-
-```bash
-npm run build        # regrava assets/portfolio-capa.pdf e portfolio-capa.png
-```
-
-O PDF é gerado a partir do mesmo desenho do PNG, então a capa impressa e a capa
-do site nunca ficam diferentes.
-
-## O que a página tem
-
-1. Cabeçalho discreto com a marca "Portfólio Escolar" e o selo "Integral 2 · 2026".
-2. Título central grande — **PORTFÓLIO** — em serifa editorial (Fraunces), com
-   traço terracota desenhado à mão e estrelinha dourada.
-3. **TURMA DO INTEGRAL 2** em versalete espaçado, entre traços com bolinhas.
-4. Cartão da **professora Maria José Amaral Ferreira**, com selo de iniciais.
-5. Frase inspiradora sobre aprendizagem e criatividade.
-6. Botão **"Entrar no portfólio"** (destino da próxima página) + download do PDF.
-
-### Identidade visual
-
-| Cor | Uso |
+| Item | Detalhe |
 | --- | --- |
-| `#FDF8F2` creme | fundo |
-| `#1E4B3E` verde-floresta | títulos e textos |
-| `#CB7148` terracota | destaques e detalhes |
-| `#EFB64B` amarelo-sol | estrelas e brilhos |
-| `#BBD2C2` sálvia / `#A6C7D0` azul | manchas suaves de fundo |
+| Formato | PDF 1.7, uma página, A4 (595 × 842 pt) |
+| Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
+| Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
+| Tamanho | ~130 KB |
+| Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Tipografia: **Fraunces** (títulos, serifa com personalidade), **Plus Jakarta Sans**
-(textos e botões) e **Caveat** (assinatura à mão no rodapé).
+Conferência do PDF: 1 página, 0 anotações/links, 5 fontes embutidas, nenhum
+`/JavaScript`, `/AcroForm` ou `/OpenAction`.
 
-Detalhes decorativos: livro, estrela, lápis, folha, aviãozinho de papel e brilhos —
-discretos, sem aparência infantil, com animações leves de flutuação e entrada.
+## O que a capa traz
 
-## Responsividade e acessibilidade
+1. Cabeçalho discreto: “Portfólio Escolar” e o selo “Integral 2 · 2026”.
+2. **PORTFÓLIO** em serifa editorial grande, com traço terracota feito à mão.
+3. **TURMA DO INTEGRAL 2** em versalete espaçado.
+4. Cartão da **professora Maria José Amaral Ferreira**, com selo de iniciais.
+5. Frase inspiradora sobre aprendizagem, curiosidade e criatividade.
+6. Rodapé com o ano letivo e a assinatura “Feito com carinho pela turma”.
 
-- Layout fluido com `clamp()`: funciona em celulares (≥ 320 px), tablets e desktops.
-- Ajustes específicos para telas baixas e para impressão (`@media print` → A4).
-- Respeita `prefers-reduced-motion` (desliga animações para quem prefere).
-- Contraste alto, foco visível e navegação por teclado no botão principal.
+Detalhes decorativos desenhados à mão: livro, estrela, lápis, folha, aviãozinho de
+papel e brilhos — leves, escolares e sem aparência infantil.
 
-## Próximos passos
+Paleta: creme `#FDF8F2`, verde-floresta `#1E4B3E`, terracota `#CB7148`,
+amarelo-sol `#EFB64B`, sálvia `#BBD2C2` e azul `#A6C7D0`.
+Tipografia: **Fraunces** (títulos), **Plus Jakarta Sans** (textos) e **Caveat**
+(assinatura à mão).
 
-- Criar `portfolio.html` e trocar o `href` do botão "Entrar no portfólio" (hoje ele
-  mostra um aviso simpático de "próxima página em breve").
-- Acrescentar as páginas de projetos, fotos da turma e registros de atividades.
+## Regerar o PDF (opcional)
+
+O PDF é vetorial, gerado por código, a partir de `tools/cover.js`.
+
+```bash
+npm install     # instala só a dependência de medição de texto
+npm run build   # regrava assets/portfolio-capa.pdf
+```
+
+```
+assets/fonts/          fontes usadas na capa (licença OFL)
+assets/portfolio-capa.pdf   ← a entrega
+tools/cover.js         layout da capa (textos, cores, posições)
+tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
+tools/build-pdf.js     gera o PDF final
+vendor/                gerador de PDF já incluído no projeto
+```
+
+Para trocar textos, cores ou o ano letivo, edite a constante `CONTENT` e as cores
+em `tools/cover.js` e rode `npm run build`.

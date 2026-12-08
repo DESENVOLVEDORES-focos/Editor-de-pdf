@@ -1,38 +1,19 @@
 'use strict';
 /**
  * Desenho da capa do "Portfólio — Turma do Integral 2".
- * Usa coordenadas em pontos de PDF (595 x 842) e é compartilhado pelo
- * gerador do PDF (assets/portfolio-capa.pdf) e pelo preview em PNG.
+ *
+ * Todo o layout é vetorial e em coordenadas de pontos de PDF (595 x 842),
+ * escrito num contexto de canvas 2D (compatível com `@napi-rs/canvas` e com o
+ * contexto 2D de PDF do `pdfkit`). Assim o PDF final tem textos e formas
+ * vetoriais, com fontes embutidas — nada de imagem chapada.
  */
-const fs = require('fs');
-const path = require('path');
-const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
+const { FONT_DATA } = require('./pdf-context');
 
-const FONT_DIR = path.join(__dirname, '..', 'assets', 'fonts');
-const FONTS = {
-  J4: 'Jakarta-400.ttf',
-  J6: 'Jakarta-600.ttf',
-  J7: 'Jakarta-700.ttf',
-  F6: 'Fraunces-600.ttf',
-  F6I: 'Fraunces-600-Italic.ttf',
-  F9: 'Fraunces-900.ttf',
-  C6: 'Caveat-600.ttf',
-};
-
-let fontsReady = false;
-function registerFonts() {
-  if (fontsReady) return;
-  for (const [name, file] of Object.entries(FONTS)) {
-    const p = path.join(FONT_DIR, file);
-    if (!fs.existsSync(p)) throw new Error(`Fonte ausente: ${p}`);
-    GlobalFonts.registerFromPath(p, name);
-  }
-  fontsReady = true;
-}
+const FONT_FILES = FONT_DATA.files;
+const FONT_FAMILIES = FONT_DATA.pdfNames;
 
 const C = {
   cream: '#FDF8F2',
-  creamDeep: '#F8EFE3',
   forest: '#1E4B3E',
   forestSoft: '#41695A',
   muted: '#6C7C74',
@@ -56,14 +37,12 @@ const CONTENT = {
     'Cada página deste portfólio guarda uma descoberta:',
     'aprender é olhar o mundo com curiosidade e devolvê-lo com criatividade.',
   ],
-  cta: 'Entrar no portfólio',
-  ctaHint: 'próxima página',
   footerLeft: 'Turma do Integral 2 · ano letivo 2026',
   footerRight: 'Feito com carinho pela turma',
 };
 
 /* ------------------------------------------------------------------ */
-/* utilitários                                                         */
+/* utilitários de desenho                                              */
 /* ------------------------------------------------------------------ */
 
 function hexToRgba(hex, a) {
@@ -81,12 +60,17 @@ function withAlpha(ctx, a, fn) {
 
 function roundRect(ctx, x, y, w, h, r) {
   const rr = Math.min(r, w / 2, h / 2);
+  const k = rr * (1 - 0.5522847498); // aproximação de Bézier para o quarto de círculo
   ctx.beginPath();
   ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.lineTo(x + w - rr, y);
+  ctx.bezierCurveTo(x + w - k, y, x + w, y + k, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.bezierCurveTo(x + w, y + h - k, x + w - k, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.bezierCurveTo(x + k, y + h, x, y + h - k, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.bezierCurveTo(x, y + k, x + k, y, x + rr, y);
   ctx.closePath();
 }
 
@@ -108,13 +92,16 @@ function drawTracked(ctx, text, x, y, spacing, align = 'left') {
   ctx.textAlign = prevAlign;
 }
 
+// As sombras são suaves e opcionais: cada contexto decide como (e se) aplicar.
 function shadow(ctx, blur, color) {
+  if (!ctx || !('shadowBlur' in ctx)) return;
   ctx.shadowColor = color;
   ctx.shadowBlur = blur;
   ctx.shadowOffsetY = blur * 0.38;
 }
 
 function clearShadow(ctx) {
+  if (!ctx || !('shadowBlur' in ctx)) return;
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
@@ -144,6 +131,7 @@ function blob(ctx, x, y, r, color, alpha) {
 }
 
 function drawBackground(ctx, W, H) {
+  ctx.save();
   ctx.fillStyle = C.cream;
   ctx.fillRect(0, 0, W, H);
 
@@ -154,7 +142,6 @@ function drawBackground(ctx, W, H) {
   blob(ctx, 90, 120, 190, C.sky, 0.16);
 
   // textura pontilhada discreta
-  ctx.save();
   ctx.fillStyle = hexToRgba(C.forest, 0.055);
   for (let y = 26; y < H; y += 26) {
     for (let x = 26; x < W; x += 26) {
@@ -170,7 +157,7 @@ function drawBackground(ctx, W, H) {
 
   // arcos desenhados à mão (profundidade sutil)
   ctx.save();
-  ctx.lineCap = 'round';
+  ctx.lineCap = 'butt';
   ctx.strokeStyle = hexToRgba(C.forest, 0.11);
   ctx.lineWidth = 0.9;
   ctx.setLineDash([2.5, 7]);
@@ -197,7 +184,6 @@ function drawBook(ctx, x, y, s, color) {
   ctx.lineWidth = 1.25;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  // capa/lombada
   ctx.beginPath();
   ctx.moveTo(0, -10);
   ctx.quadraticCurveTo(-9, -13, -17, -8);
@@ -211,7 +197,7 @@ function drawBook(ctx, x, y, s, color) {
   ctx.moveTo(0, -10);
   ctx.lineTo(0, 8);
   ctx.stroke();
-  // páginas
+
   ctx.strokeStyle = hexToRgba(C.forest, 0.28);
   ctx.lineWidth = 0.85;
   for (let i = 0; i < 3; i++) {
@@ -237,15 +223,12 @@ function drawPencil(ctx, x, y, s, angle, color) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
   ctx.strokeStyle = color;
-  // corpo
   roundRect(ctx, -3.4, -16, 6.8, 24, 1.6);
   ctx.stroke();
-  // faixa
   ctx.beginPath();
   ctx.moveTo(-3.4, 1.5);
   ctx.lineTo(3.4, 1.5);
   ctx.stroke();
-  // ponta
   ctx.beginPath();
   ctx.moveTo(-3.4, 8);
   ctx.lineTo(0, 15.5);
@@ -271,7 +254,8 @@ function drawStar(ctx, x, y, s, color, fill = false) {
     const a = (Math.PI / 5) * i - Math.PI / 2;
     const px = Math.cos(a) * r;
     const py = Math.sin(a) * r;
-    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
   }
   ctx.closePath();
   ctx.lineJoin = 'round';
@@ -357,6 +341,7 @@ function drawPlane(ctx, x, y, s, angle, color) {
 }
 
 function drawHeart(ctx, x, y, s, color) {
+  // coração com curvas de Bézier (pdfkit não suporta bezierCurveTo)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
@@ -365,6 +350,7 @@ function drawHeart(ctx, x, y, s, color) {
   ctx.moveTo(0, 5.2);
   ctx.bezierCurveTo(-7, -0.4, -4.6, -6.4, 0, -2.6);
   ctx.bezierCurveTo(4.6, -6.4, 7, -0.4, 0, 5.2);
+  ctx.closePath();
   ctx.fill();
   ctx.restore();
 }
@@ -373,38 +359,24 @@ function drawHeart(ctx, x, y, s, color) {
 /* composição                                                          */
 /* ------------------------------------------------------------------ */
 
-function drawDecorations(ctx, W, H, scale) {
+function drawDecorations(ctx, W, H) {
   const line = hexToRgba(C.forest, 0.5);
   ctx.save();
   ctx.lineCap = 'round';
 
-  // livro no topo esquerdo
-  withAlpha(ctx, 0.55, () => {
-    drawBook(ctx, 92, 190, 1.5, line);
-  });
-  // estrela com preenchimento suave
-  withAlpha(ctx, 0.5, () => {
-    drawStar(ctx, W - 92, 178, 1.35, hexToRgba(C.sun, 0.95), true);
-  });
-  // lápis
-  withAlpha(ctx, 0.45, () => {
-    drawPencil(ctx, W - 64, 486, 1.45, 0.32, hexToRgba(C.terra, 0.85));
-  });
-  // folha
-  withAlpha(ctx, 0.4, () => {
-    drawLeaf(ctx, 68, 424, 1.45, 0.6, hexToRgba(C.forest, 0.8));
-  });
-  // brilhos
+  withAlpha(ctx, 0.55, () => drawBook(ctx, 92, 190, 1.5, line));
+  withAlpha(ctx, 0.5, () => drawStar(ctx, W - 92, 178, 1.35, hexToRgba(C.sun, 0.95), true));
+  withAlpha(ctx, 0.45, () => drawPencil(ctx, W - 64, 486, 1.45, 0.32, hexToRgba(C.terra, 0.85)));
+  withAlpha(ctx, 0.4, () => drawLeaf(ctx, 68, 424, 1.45, 0.6, hexToRgba(C.forest, 0.8)));
+
   withAlpha(ctx, 0.55, () => {
     drawSparkle(ctx, 148, 120, 0.9, hexToRgba(C.terra, 0.9));
     drawSparkle(ctx, W - 152, 470, 0.7, hexToRgba(C.forest, 0.6));
     drawSparkle(ctx, 210, 552, 0.55, hexToRgba(C.sun, 0.95));
   });
-  // aviãozinho de papel
-  withAlpha(ctx, 0.38, () => {
-    drawPlane(ctx, W - 78, 640, 1.5, -0.22, hexToRgba(C.forestSoft, 0.95));
-  });
-  // pequenos círculos
+
+  withAlpha(ctx, 0.38, () => drawPlane(ctx, W - 78, 640, 1.5, -0.22, hexToRgba(C.forestSoft, 0.95)));
+
   withAlpha(ctx, 0.5, () => {
     const dots = [
       [W / 2 - 186, 246, 2.1, C.terraSoft],
@@ -425,13 +397,12 @@ function drawDecorations(ctx, W, H, scale) {
 
 function drawHeader(ctx, W, pad) {
   const y = 62;
-  // marca
   drawBook(ctx, pad + 9, y - 3.5, 0.72, hexToRgba(C.forest, 0.85));
   ctx.fillStyle = C.forest;
   ctx.font = '7.2px J7';
   drawTracked(ctx, CONTENT.markTop.toUpperCase(), pad + 24, y, 1.5);
 
-  // pill à direita
+  // selo à direita
   ctx.font = '6.6px J6';
   const label = CONTENT.headerMeta.toUpperCase();
   const sp = 1.35;
@@ -439,22 +410,22 @@ function drawHeader(ctx, W, pad) {
   const pw = tw + 30;
   const ph = 21;
   const px = W - pad - pw;
+
   ctx.save();
   roundRect(ctx, px, y - 13.5, pw, ph, ph / 2);
-  ctx.fillStyle = hexToRgba(C.white, 0.72);
+  ctx.fillStyle = hexToRgba(C.white, 0.9);
   ctx.fill();
   ctx.strokeStyle = hexToRgba(C.forest, 0.18);
   ctx.lineWidth = 0.7;
   ctx.stroke();
   ctx.fillStyle = C.forestSoft;
   drawTracked(ctx, label, px + 15, y + 1.6, sp);
-  ctx.beginPath();
   ctx.fillStyle = C.sun;
+  ctx.beginPath();
   ctx.arc(px + 9.5, y - 3, 1.7, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // fio do cabeçalho
   ctx.save();
   ctx.strokeStyle = hexToRgba(C.forest, 0.14);
   ctx.lineWidth = 0.7;
@@ -473,7 +444,7 @@ function drawEyebrow(ctx, cx, y) {
   const tw = measureTracked(ctx, text, sp);
   ctx.fillStyle = C.terra;
   drawTracked(ctx, text, cx, y, sp, 'center');
-  // riscos laterais
+
   ctx.strokeStyle = hexToRgba(C.terra, 0.35);
   ctx.lineWidth = 0.8;
   ctx.lineCap = 'round';
@@ -493,8 +464,9 @@ function drawTitle(ctx, W, y) {
   ctx.textAlign = 'center';
   ctx.fillStyle = C.forest;
 
-  // traço terracota "escrito à mão" sob o título
   const tw = ctx.measureText(CONTENT.title).width;
+
+  // traço terracota "escrito à mão" sob o título
   ctx.save();
   ctx.globalAlpha = 0.55;
   ctx.strokeStyle = C.terra;
@@ -502,17 +474,23 @@ function drawTitle(ctx, W, y) {
   ctx.lineWidth = size * 0.045;
   ctx.beginPath();
   ctx.moveTo(W / 2 - tw / 2 + tw * 0.09, y + size * 0.145);
-  ctx.bezierCurveTo(W / 2 - tw * 0.18, y + size * 0.2, W / 2 + tw * 0.12, y + size * 0.21, W / 2 + tw / 2 - tw * 0.075, y + size * 0.15);
+  ctx.bezierCurveTo(
+    W / 2 - tw * 0.18, y + size * 0.2,
+    W / 2 + tw * 0.12, y + size * 0.21,
+    W / 2 + tw / 2 - tw * 0.075, y + size * 0.15
+  );
   ctx.stroke();
   ctx.restore();
 
-  ctx.save();
-  shadow(ctx, size * 0.06, hexToRgba(C.forest, 0.1));
   ctx.fillText(CONTENT.title, W / 2, y);
-  ctx.restore();
 
-  // estrelinha encostada no "O" final
-  drawSparkle(ctx, W / 2 + ctx.measureText(CONTENT.title).width / 2 + 15, y - size * 0.64, size / 52, hexToRgba(C.sun, 0.95));
+  drawSparkle(
+    ctx,
+    W / 2 + tw / 2 + 15,
+    y - size * 0.64,
+    size / 52,
+    hexToRgba(C.sun, 0.95)
+  );
 
   ctx.textAlign = 'left';
   return { size, bottom: y };
@@ -526,7 +504,6 @@ function drawTurma(ctx, cx, y) {
   drawTracked(ctx, CONTENT.turma, cx, y, sp, 'center');
   const tw = measureTracked(ctx, CONTENT.turma, sp);
 
-  // tracinhos com bolinhas
   const dotY = y - 5;
   const startL = cx - tw / 2 - 18;
   const startR = cx + tw / 2 + 18;
@@ -538,9 +515,12 @@ function drawTurma(ctx, cx, y) {
   ctx.moveTo(startR + 5, dotY);
   ctx.lineTo(startR + 26, dotY);
   ctx.stroke();
+
   ctx.fillStyle = hexToRgba(C.terra, 0.7);
   ctx.beginPath();
   ctx.arc(startL - 1.5, dotY, 1.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
   ctx.arc(startR + 1.5, dotY, 1.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
@@ -551,13 +531,14 @@ function drawTeacherCard(ctx, cx, y, w) {
   const x = cx - w / 2;
 
   ctx.save();
-  // sombra suave
-  shadow(ctx, 26, hexToRgba(C.forest, 0.13));
-  roundRect(ctx, x, y, w, h, 20);
-  ctx.fillStyle = hexToRgba(C.white, 0.93);
+  // cartão com leve deslocamento de sombra desenhado como forma (vetorial)
+  roundRect(ctx, x + 0.6, y + 3.2, w, h, 20);
+  ctx.fillStyle = hexToRgba(C.forest, 0.055);
   ctx.fill();
-  clearShadow(ctx);
-  ctx.strokeStyle = hexToRgba(C.forest, 0.12);
+  roundRect(ctx, x, y, w, h, 20);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = hexToRgba(C.forest, 0.14);
   ctx.lineWidth = 0.8;
   ctx.stroke();
   ctx.restore();
@@ -595,7 +576,6 @@ function drawTeacherCard(ctx, cx, y, w) {
 }
 
 function drawQuote(ctx, cx, y) {
-  // aspas decorativas
   ctx.save();
   ctx.globalAlpha = 0.72;
   ctx.fillStyle = C.sun;
@@ -615,60 +595,6 @@ function drawQuote(ctx, cx, y) {
   ctx.restore();
 
   return y + 24 + (CONTENT.quote.length - 1) * 20;
-}
-
-function drawCta(ctx, cx, y) {
-  const w = 206;
-  const h = 47;
-  const x = cx - w / 2;
-
-  ctx.save();
-  shadow(ctx, 30, hexToRgba(C.forest, 0.32));
-  roundRect(ctx, x, y, w, h, h / 2);
-  ctx.fillStyle = C.forest;
-  ctx.fill();
-  clearShadow(ctx);
-
-  // brilho interno no topo
-  const g = ctx.createLinearGradient(0, y, 0, y + h);
-  g.addColorStop(0, 'rgba(255,255,255,0.16)');
-  g.addColorStop(0.55, 'rgba(255,255,255,0)');
-  roundRect(ctx, x, y, w, h, h / 2);
-  ctx.fillStyle = g;
-  ctx.fill();
-
-  ctx.fillStyle = C.cream;
-  ctx.font = '11.4px J6';
-  const label = CONTENT.cta;
-  const lw = ctx.measureText(label).width;
-  const arrowW = 22;
-  const startX = x + (w - (lw + arrowW + 8)) / 2;
-  ctx.textAlign = 'left';
-  ctx.fillText(label, startX, y + h / 2 + 4);
-
-  // seta
-  const ax = startX + lw + 12;
-  const ay = y + h / 2;
-  ctx.strokeStyle = hexToRgba(C.cream, 0.95);
-  ctx.lineWidth = 1.35;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(ax, ay);
-  ctx.lineTo(ax + arrowW - 12, ay);
-  ctx.moveTo(ax + arrowW - 18.5, ay - 4.2);
-  ctx.lineTo(ax + arrowW - 11.5, ay);
-  ctx.lineTo(ax + arrowW - 18.5, ay + 4.2);
-  ctx.stroke();
-  ctx.restore();
-
-  // dica abaixo
-  ctx.save();
-  ctx.fillStyle = hexToRgba(C.muted, 0.95);
-  ctx.font = '6.4px J6';
-  drawTracked(ctx, CONTENT.ctaHint.toUpperCase(), cx, y + h + 17, 1.5, 'center');
-  ctx.restore();
-
-  return y + h;
 }
 
 function drawFooter(ctx, W, H, pad) {
@@ -694,12 +620,13 @@ function drawFooter(ctx, W, H, pad) {
   ctx.restore();
 }
 
-/* ------------------------------------------------------------------ */
-/* capa completa                                                       */
-/* ------------------------------------------------------------------ */
-
-function drawCover(ctx, W, H, opts = {}) {
-  registerFonts();
+/**
+ * Desenha a capa inteira.
+ * @param {CanvasRenderingContext2D} ctx contexto 2D (napi-rs canvas ou pdfkit)
+ * @param {number} W largura em pontos
+ * @param {number} H altura em pontos
+ */
+function drawCover(ctx, W, H) {
   ctx.textBaseline = 'alphabetic';
   drawBackground(ctx, W, H);
   drawDecorations(ctx, W, H);
@@ -714,8 +641,9 @@ function drawCover(ctx, W, H, opts = {}) {
   const cardBottom = drawTeacherCard(ctx, cx, cardTop, 344);
 
   const quoteBottom = drawQuote(ctx, cx, cardBottom + 58);
-  drawCta(ctx, cx, quoteBottom + 42);
   drawFooter(ctx, W, H, 46);
+
+  return quoteBottom;
 }
 
-module.exports = { drawCover, registerFonts, CONTENT, COLORS: C };
+module.exports = { drawCover, CONTENT, COLORS: C, FONT_FILES, FONT_FAMILIES };
