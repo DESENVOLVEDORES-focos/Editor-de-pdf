@@ -1,11 +1,10 @@
 'use strict';
 /**
- * Servidor estático mínimo (sem dependências) para visualizar a entrega.
+ * Servidor estático mínimo (sem dependências) para o visualizador.
  *
- * A entrega do projeto é um único PDF. Este servidor existe apenas para o
- * preview: a raiz "/" devolve o próprio PDF (Content-Type: application/pdf),
- * que o navegador exibe no visualizador tradicional de documentos.
- * Não há HTML, navegação, botões ou JavaScript no conteúdo servido.
+ * A raiz "/" entrega o index.html, que abre o PDF no visualizador com PDF.js
+ * (arquivo em assets/portfolio-capa.pdf). Não há API, banco de dados, build
+ * nem rotas dinâmicas — apenas arquivos do projeto, somente leitura.
  *
  *   npm run dev   →  http://localhost:3000
  */
@@ -17,34 +16,43 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
-const PDF_FILE = path.join(ROOT, 'assets', 'portfolio-capa.pdf');
-
 const TYPES = {
-  '.pdf': 'application/pdf',
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
   '.ttf': 'font/ttf',
-  '.css': 'text/css; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+  '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
 };
 
-function serveFile(res, filePath, { inline = false } = {}) {
+function send(res, status, body, headers = {}) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', ...headers });
+  res.end(body);
+}
+
+function serveFile(req, res, filePath) {
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Arquivo não encontrado.');
+      send(res, 404, 'Arquivo não encontrado.');
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    const name = path.basename(filePath);
     res.writeHead(200, {
       'Content-Type': TYPES[ext] || 'application/octet-stream',
       'Content-Length': stat.size,
-      'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${name}"`,
       'Cache-Control': 'no-cache',
+      // o PDF pode ser aberto inline; os demais arquivos também
+      'Content-Disposition': 'inline',
     });
-    if (res.req && res.req.method === 'HEAD') {
+    if (req.method === 'HEAD') {
       res.end();
       return;
     }
@@ -54,8 +62,7 @@ function serveFile(res, filePath, { inline = false } = {}) {
 
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Método não permitido.');
+    send(res, 405, 'Método não permitido.', { Allow: 'GET, HEAD' });
     return;
   }
 
@@ -63,34 +70,29 @@ const server = http.createServer((req, res) => {
   try {
     urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   } catch {
-    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Requisição inválida.');
+    send(res, 400, 'Requisição inválida.');
     return;
   }
 
-  // raiz e rota do documento: devolvem o PDF para o visualizador do navegador
-  if (urlPath === '/' || urlPath === '/index.html' || urlPath === '/portfolio-capa.pdf') {
-    serveFile(res, PDF_FILE, { inline: true });
-    return;
-  }
+  if (urlPath === '/') urlPath = '/index.html';
 
-  // assets estáticos (fontes, imagens) — apenas leitura
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(ROOT, safePath);
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Acesso negado.');
+
+  // impede sair da raiz do projeto
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
+    send(res, 403, 'Acesso negado.');
     return;
   }
 
-  serveFile(res, filePath, { inline: true });
+  serveFile(req, res, filePath);
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`PDF disponível em http://localhost:${PORT} (${path.relative(ROOT, PDF_FILE)})`);
+  console.log(`Visualizador no ar em http://localhost:${PORT} (index.html → assets/portfolio-capa.pdf)`);
 });
 
-// encerramento limpo (necessário para Ctrl+C e para o gerenciador de processos)
+// encerramento limpo (Ctrl+C e gerenciador de processos)
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     server.close(() => process.exit(0));

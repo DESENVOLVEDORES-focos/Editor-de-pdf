@@ -1,6 +1,14 @@
 # Portfólio — Turma do Integral 2
 
-**Entrega: um único arquivo — [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf).**
+Estrutura:
+
+```
+index.html                  visualizador que abre o PDF (nada de site ao redor)
+assets/portfolio-capa.pdf   a capa do portfólio (entrega principal)
+```
+
+**O documento é [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf)** — uma
+página, estática. O `index.html` existe apenas para exibi-lo.
 
 Capa de apresentação do portfólio escolar da Turma do Integral 2, professora
 **Maria José Amaral Ferreira**. Uma página A4, pronta para visualizar, imprimir
@@ -36,15 +44,24 @@ amarelo-sol `#EFB64B`, sálvia `#BBD2C2` e azul `#A6C7D0`.
 Tipografia: **Fraunces** (títulos), **Plus Jakarta Sans** (textos) e **Caveat**
 (assinatura à mão).
 
-## Visualizar (preview)
+## Visualizar
 
 ```bash
 npm run dev      # http://localhost:3000
 ```
 
-O servidor é apenas de visualização: a raiz `/` responde com o próprio
-`Content-Type: application/pdf`, então o navegador abre o documento no
-visualizador tradicional de PDF. Nenhum HTML, botão ou script é servido.
+O `index.html` carrega o PDF automaticamente no visualizador (PDF.js servido do
+próprio projeto, sem CDN): página centralizada, nítida, com zoom
+(automático / largura / página inteira / 25–300%), navegação entre páginas,
+tela cheia, download e impressão. Nada é desenhado sobre o documento e não há
+conteúdo de site ao redor — só a barra de ferramentas de visualização.
+
+Atalhos: `+` / `-` zoom, `0` página inteira, setas ou PageUp/PageDown trocam de
+página, `f` tela cheia, duplo clique alterna página inteira ↔ 100%,
+Ctrl/⌘ + roda do mouse dá zoom.
+
+O PDF também funciona isolado: abrir `assets/portfolio-capa.pdf` direto no
+navegador mostra o documento no visualizador nativo.
 
 ## Regerar o PDF (opcional)
 
@@ -61,7 +78,12 @@ assets/portfolio-capa.pdf   ← a entrega
 tools/cover.js         layout da capa (textos, cores, posições)
 tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
-server.js              servidor estático só para visualizar o PDF (preview)
+index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
+styles.css             apenas a moldura do visualizador (nada sobre o documento)
+viewer.js              carrega e renderiza o PDF com PDF.js
+vendor/pdfjs/          PDF.js local (sem CDN)
+
+server.js              servidor estático só para abrir o index.html
 vendor/                gerador de PDF já incluído no projeto
 ```
 

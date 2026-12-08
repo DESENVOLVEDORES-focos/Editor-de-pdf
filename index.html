@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#FDF8F2" />
+<title>Portfólio — Turma do Integral 2</title>
+<meta name="description" content="Visualizador do PDF do Portfólio da Turma do Integral 2." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- barra do visualizador (fora do documento: nada é desenhado sobre o PDF) -->
+  <header class="toolbar" role="toolbar" aria-label="Ferramentas de visualização">
+    <div class="toolbar__group toolbar__group--left">
+      <span class="brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 11.5c-4-2.6-8.6-2.3-12.6-.6v17.4c4-1.7 8.6-2 12.6.6 4-2.6 8.6-2.3 12.6-.6V10.9c-4-1.7-8.6-2-12.6.6Z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M20 11.5v17.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__title">Portfólio</span>
+          <span class="brand__sub">Turma do Integral 2</span>
+        </span>
+      </span>
+    </div>
+
+    <div class="toolbar__group toolbar__group--center">
+      <button class="btn" id="zoom-out" type="button" title="Diminuir zoom" aria-label="Diminuir zoom">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+
+      <label class="select-wrap" title="Nível de zoom">
+        <select id="zoom-level" class="select" aria-label="Nível de zoom">
+          <option value="auto" selected>Automático</option>
+          <option value="page-width">Largura da página</option>
+          <option value="page-fit">Página inteira</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+          <option value="3">300%</option>
+        </select>
+        <svg class="select-wrap__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </label>
+
+      <button class="btn" id="zoom-in" type="button" title="Aumentar zoom" aria-label="Aumentar zoom">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <button class="btn" id="prev-page" type="button" title="Página anterior" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <span class="page-counter" id="page-counter" aria-live="polite">
+        <input id="page-number" class="page-counter__input" type="text" inputmode="numeric" value="1"
+               aria-label="Número da página" />
+        <span class="page-counter__total">/ <span id="page-total">1</span></span>
+      </span>
+
+      <button class="btn" id="next-page" type="button" title="Próxima página" aria-label="Próxima página">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar__group toolbar__group--right">
+      <button class="btn" id="download" type="button" title="Baixar o PDF" aria-label="Baixar o PDF">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="btn" id="fullscreen" type="button" title="Tela cheia" aria-label="Tela cheia">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9V5.5c0-.8.7-1.5 1.5-1.5H9M15 4h3.5c.8 0 1.5.7 1.5 1.5V9M20 15v3.5c0 .8-.7 1.5-1.5 1.5H15M9 20H5.5c-.8 0-1.5-.7-1.5-1.5V15"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- área do documento -->
+  <main class="stage" id="stage">
+    <div class="pages" id="pages" aria-label="Documento PDF"></div>
+
+    <div class="loader" id="loader" role="status">
+      <span class="loader__spinner" aria-hidden="true"></span>
+      <span class="loader__text">Abrindo o portfólio…</span>
+    </div>
+
+    <div class="error" id="error" role="alert" hidden>
+      <strong class="error__title">Não foi possível exibir o PDF</strong>
+      <p class="error__text">Você pode abrir o arquivo diretamente:</p>
+      <a class="error__link" href="assets/portfolio-capa.pdf" target="_blank" rel="noopener">assets/portfolio-capa.pdf</a>
+    </div>
+  </main>
+
+  <script src="vendor/pdfjs/pdf.min.js"></script>
+  <script src="viewer.js" defer></script>
+</body>
+</html>
