@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Página 8 do portfólio — "CONFECÇÃO DO PIÃO FOLCLÓRICO".
+ * Página 10 do portfólio — "CONFECÇÃO DO PIÃO FOLCLÓRICO".
  *
- * A atividade resgata brincadeiras tradicionais da cultura popular: as crianças
+ * Segunda e última atividade da sequência de folclore: as crianças
  * pintaram os seus piões de madeira. As fotografias são as protagonistas e entram
  * inteiras, na proporção original, emolduradas — sem recorte, distorção ou retoque.
  *
@@ -156,7 +156,7 @@ function drawTopsMotif(ctx, cx, cy, color, band) {
   drawSpinningTop(ctx, cx - 12, cy + 6, 0.36, color, band, -0.28);
 }
 
-/* ------------------------------ página 8 -------------------------------- */
+/* ------------------------------ página 10 ------------------------------- */
 
 async function loadPiaoImages() {
   await preloadImages(PAGE8.photos.map((p) => p.file));
@@ -165,7 +165,7 @@ async function loadPiaoImages() {
 function drawPage8(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Confecção do Pião Folclórico', 8);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Confecção do Pião Folclórico', 10);
 
   // detalhes folclóricos nas margens
   drawTopsMotif(ctx, pad + 24, 104, hexToRgba(C.terra, 0.5), hexToRgba(C.sun, 0.75));

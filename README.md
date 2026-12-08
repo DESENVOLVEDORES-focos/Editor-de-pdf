@@ -18,13 +18,13 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 8 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 10 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~11 MB (inclui as fotografias) |
+| Tamanho | ~19 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 8 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 10 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
 original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 1600 × 1200 e 1600 × 900), sem recorte nem recompressão.
@@ -50,7 +50,7 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 a 8.
+suave, nas páginas 2 a 10.
 
 ## O que a capa traz
 
@@ -137,7 +137,8 @@ tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
 tools/cuidando.js      páginas 4 e 5 — Projeto Cuidando de Mim
 tools/brincar.js       páginas 6 e 7 — Semana do Brincar (jogo da velha e bingo do alfabeto)
-tools/piao.js          página 8 — Confecção do Pião Folclórico
+tools/folclore.js      páginas 8 e 9 — Folclore (Saci-Pererê)
+tools/piao.js          página 10 — Confecção do Pião Folclórico
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente
