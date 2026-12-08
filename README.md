@@ -64,14 +64,46 @@ npm run dev      # http://localhost:3000
 ```
 
 O `index.html` carrega o PDF automaticamente no visualizador (PDF.js servido do
-próprio projeto, sem CDN): página centralizada, nítida, com zoom
-(automático / largura / página inteira / 25–300%), navegação entre páginas,
-tela cheia, download e impressão. Nada é desenhado sobre o documento e não há
-conteúdo de site ao redor — só a barra de ferramentas de visualização.
+próprio projeto, sem CDN). Nada é desenhado sobre o documento e não há conteúdo
+de site ao redor — só a barra de ferramentas.
 
-Atalhos: `+` / `-` zoom, `0` página inteira, setas ou PageUp/PageDown trocam de
-página, `f` tela cheia, duplo clique alterna página inteira ↔ 100%,
-Ctrl/⌘ + roda do mouse dá zoom.
+**Navegação**
+
+- Botões ‹ › para página anterior/próxima e navegação flutuante em telas pequenas.
+- Indicador "página / total" e campo para digitar a página desejada (Enter confirma).
+- Rolagem suave entre páginas; o contador acompanha a rolagem.
+- Zoom: automático, largura completa, página inteira, 25%–300%, botões − / +.
+- Tela cheia, download e impressão (o `@media print` imprime só o documento).
+- Atalhos: `←` `→` `PgUp` `PgDn` `Home` `End` navegam; `+` `-` zoom; `0` página
+  inteira; `w` largura completa; `f` tela cheia; duplo clique alterna página
+  inteira ↔ 100%; Ctrl/⌘ + roda do mouse dá zoom.
+
+**Atualização automática**
+
+O visualizador consulta `api/pdf-info` (mtime + tamanho + ETag) a cada 2 s. Quando
+o PDF é regravado:
+
+1. detecta a nova versão pelo ETag/mtime;
+2. espera o arquivo parar de mudar (`SETTLE_MS`) antes de baixar — não lê um
+   arquivo no meio da gravação;
+3. baixa a versão nova com `?v=<timestamp>` e `cache: no-store` (nunca do cache);
+4. valida que o PDF abre (PDF.js) antes de trocar a tela;
+5. renderiza mantendo **a página, o nível de zoom e a posição de rolagem**;
+6. se a página atual não existir mais, vai para a última página disponível;
+7. evita recarregamentos duplicados (intervalo mínimo + backoff com tentativas
+   exponenciais) e mostra um chip discreto: "atualizando…", "Atualizado" ou
+   "tentando de novo".
+
+O servidor responde o PDF com `ETag` + `304 Not Modified` e `Cache-Control:
+no-cache`, então nunca serve uma versão antiga.
+
+Teste automatizado do visualizador (24 verificações, inclui a atualização):
+
+```bash
+npm run dev          # em outro terminal
+npm install --no-save jsdom
+npm run test:viewer
+```
 
 O PDF também funciona isolado: abrir `assets/portfolio-capa.pdf` direto no
 navegador mostra o documento no visualizador nativo.
@@ -93,7 +125,8 @@ tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
-viewer.js              carrega e renderiza o PDF com PDF.js
+viewer.js              carrega, navega e atualiza o PDF automaticamente
+tools/test/            teste de ponta a ponta do visualizador (jsdom)
 vendor/pdfjs/          PDF.js local (sem CDN)
 
 server.js              servidor estático só para abrir o index.html

@@ -32,6 +32,22 @@
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
 
+      <button class="btn" id="fit-page" type="button" title="Ajustar a página à tela (0)"
+              aria-label="Ajustar a página à tela" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4.5" y="3.5" width="15" height="17" rx="2.4" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </button>
+
+      <button class="btn" id="fit-width" type="button" title="Largura completa (W)"
+              aria-label="Ajustar à largura" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
       <label class="select-wrap" title="Nível de zoom">
         <select id="zoom-level" class="select" aria-label="Nível de zoom">
           <option value="auto" selected>Automático</option>
@@ -72,6 +88,10 @@
     </div>
 
     <div class="toolbar__group toolbar__group--right">
+      <span class="update" id="update-status" hidden>
+        <span class="update__dot" aria-hidden="true"></span>
+        <span class="update__text" id="update-text"></span>
+      </span>
       <button class="btn" id="download" type="button" title="Baixar o PDF" aria-label="Baixar o PDF">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7"
@@ -102,6 +122,17 @@
       <a class="error__link" href="assets/portfolio-capa.pdf" target="_blank" rel="noopener">assets/portfolio-capa.pdf</a>
     </div>
   </main>
+
+  <!-- navegação flutuante: aparece em telas pequenas, onde a barra fica compacta -->
+  <nav class="pager" aria-label="Navegação entre páginas">
+    <button class="btn" id="pager-prev" type="button" title="Página anterior" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="pager__label" id="pager-label">1 / 3</span>
+    <button class="btn" id="pager-next" type="button" title="Próxima página" aria-label="Próxima página">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
 
   <script src="vendor/pdfjs/pdf.min.js"></script>
   <script src="viewer.js" defer></script>
