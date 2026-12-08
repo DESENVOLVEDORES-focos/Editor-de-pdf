@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 5 páginas A4, ~5,1 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 7 páginas A4, ~5,9 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 
@@ -15,6 +15,8 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 3 | Laços que a turma construiu — grade com as demais fotografias e encerramento |
 | 4 | Cuidando de Mim · saúde e cuidados com o corpo — texto completo, pilares e a montagem de registros |
 | 5 | Cuidar do que sentimos · cuidado com as emoções — texto das emoções e, por último, a foto da turma encerrando o projeto |
+| 6 | Semana do Brincar · Jogo da Velha — texto da atividade e as três fotos das duplas |
+| 7 | Semana do Brincar · Bingo — seção própria, texto integral e as três fotos do bingo |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no
 tamanho original e as fontes embutidas — pronto para abrir, imprimir e compartilhar.

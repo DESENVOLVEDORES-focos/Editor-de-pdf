@@ -15,6 +15,7 @@ const { PdfContext, PDFDocument, FONT_DATA } = require('./pdf-context');
 const { drawCover, CONTENT } = require('./cover');
 const { loadPageImages, drawPage2, drawPage3 } = require('./atividade');
 const { loadPage4Images, drawPage4, drawPage5 } = require('./cuidando');
+const { loadBrincarImages, drawPage6, drawPage7 } = require('./brincar');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -26,6 +27,8 @@ const PAGES = [
   { name: 'árvore da amizade — registros', draw: (ctx, w, h) => drawPage3(ctx, w, h) },
   { name: 'cuidando de mim — corpo', draw: (ctx, w, h) => drawPage4(ctx, w, h) },
   { name: 'cuidando de mim — emoções', draw: (ctx, w, h) => drawPage5(ctx, w, h) },
+  { name: 'semana do brincar — jogo da velha', draw: (ctx, w, h) => drawPage6(ctx, w, h) },
+  { name: 'semana do brincar — bingo', draw: (ctx, w, h) => drawPage7(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -38,9 +41,9 @@ function buildPdf(file) {
       info: {
         Title: 'Portfólio — Turma do Integral 2',
         Author: 'Turma do Integral 2',
-        Subject: 'Portfólio escolar — Árvore da Amizade e Projeto Cuidando de Mim',
+        Subject: 'Portfólio escolar — Árvore da Amizade, Cuidando de Mim e Semana do Brincar',
         Keywords:
-          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde',
+          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo',
         Creator: 'Turma do Integral 2',
         Producer: 'Turma do Integral 2',
       },
@@ -72,6 +75,7 @@ function buildPdf(file) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   await loadPageImages();
   await loadPage4Images();
+  await loadBrincarImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);
   console.log(`PDF pronto: ${path.relative(process.cwd(), pdf)} (${kb} KB, ${PAGES.length} páginas)`);

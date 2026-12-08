@@ -18,16 +18,16 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 5 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 7 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~5,1 MB (inclui as fotografias) |
+| Tamanho | ~5,9 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 5 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 7 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
-original (900 × 1600, 1125 × 1385, 1440 × 1440 e 1590 × 1125), sem recorte nem
-recompressão.
+original (900 × 1600, 1125 × 1385, 1440 × 1440, 1590 × 1125, 1600 × 1200 e
+1600 × 900), sem recorte nem recompressão.
 
 ## Páginas
 
@@ -42,10 +42,14 @@ recompressão.
 5. **Cuidar do que sentimos · Cuidado com as emoções** — o texto completo sobre
    reconhecer, compreender e expressar os sentimentos, os três gestos do cuidado
    emocional e, por último, a fotografia da turma encerrando o projeto.
+6. **Semana do Brincar · Jogo da Velha** — abertura da seção com o texto
+   completo da brincadeira, composição com as três fotografias das duplas.
+7. **Semana do Brincar · Bingo** — seção própria para a segunda brincadeira,
+   texto integral, a foto panorâmica da turma e as duas fotos em pé.
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2, 3, 4 e 5.
+suave, nas páginas 2 a 7.
 
 ## O que a capa traz
 
@@ -131,6 +135,7 @@ tools/cover.js         layout da capa (textos, cores, posições)
 tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
 tools/cuidando.js      páginas 4 e 5 — Projeto Cuidando de Mim
+tools/brincar.js       páginas 6 e 7 — Semana do Brincar (jogo da velha e bingo)
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente
