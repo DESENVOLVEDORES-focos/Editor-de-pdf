@@ -16,6 +16,7 @@ const { drawCover, CONTENT } = require('./cover');
 const { loadPageImages, drawPage2, drawPage3 } = require('./atividade');
 const { loadPage4Images, drawPage4, drawPage5 } = require('./cuidando');
 const { loadBrincarImages, drawPage6, drawPage7 } = require('./brincar');
+const { loadPiaoImages, drawPage8 } = require('./piao');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -28,7 +29,8 @@ const PAGES = [
   { name: 'cuidando de mim — corpo', draw: (ctx, w, h) => drawPage4(ctx, w, h) },
   { name: 'cuidando de mim — emoções', draw: (ctx, w, h) => drawPage5(ctx, w, h) },
   { name: 'semana do brincar — jogo da velha', draw: (ctx, w, h) => drawPage6(ctx, w, h) },
-  { name: 'semana do brincar — bingo', draw: (ctx, w, h) => drawPage7(ctx, w, h) },
+  { name: 'semana do brincar — bingo do alfabeto', draw: (ctx, w, h) => drawPage7(ctx, w, h) },
+  { name: 'confecção do pião folclórico', draw: (ctx, w, h) => drawPage8(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -43,7 +45,7 @@ function buildPdf(file) {
         Author: 'Turma do Integral 2',
         Subject: 'Portfólio escolar — Árvore da Amizade, Cuidando de Mim e Semana do Brincar',
         Keywords:
-          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo',
+          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo do alfabeto; pião folclórico; folclore',
         Creator: 'Turma do Integral 2',
         Producer: 'Turma do Integral 2',
       },
@@ -76,6 +78,7 @@ function buildPdf(file) {
   await loadPageImages();
   await loadPage4Images();
   await loadBrincarImages();
+  await loadPiaoImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);
   console.log(`PDF pronto: ${path.relative(process.cwd(), pdf)} (${kb} KB, ${PAGES.length} páginas)`);
