@@ -44,8 +44,9 @@ original (900 × 1600, 1125 × 1385, 1440 × 1440, 1590 × 1125, 1600 × 1200 e
    emocional e, por último, a fotografia da turma encerrando o projeto.
 6. **Semana do Brincar · Jogo da Velha** — abertura da seção com o texto
    completo da brincadeira, composição com as três fotografias das duplas.
-7. **Semana do Brincar · Bingo** — seção própria para a segunda brincadeira,
-   texto integral, a foto panorâmica da turma e as duas fotos em pé.
+7. **Semana do Brincar · Bingo do Alfabeto** — seção própria para a segunda
+   brincadeira (reconhecimento das letras), texto integral, a foto panorâmica da
+   turma e as duas fotos em pé.
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
@@ -135,7 +136,7 @@ tools/cover.js         layout da capa (textos, cores, posições)
 tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
 tools/cuidando.js      páginas 4 e 5 — Projeto Cuidando de Mim
-tools/brincar.js       páginas 6 e 7 — Semana do Brincar (jogo da velha e bingo)
+tools/brincar.js       páginas 6 e 7 — Semana do Brincar (jogo da velha e bingo do alfabeto)
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente

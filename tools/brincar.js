@@ -42,9 +42,11 @@ const TEXTO_VELHA =
   'estratégias de maneira divertida.';
 
 const TEXTO_BINGO =
-  'Com o bingo, compartilhamos momentos de alegria e interação, trabalhando a atenção, ' +
-  'a percepção, o reconhecimento de números e a concentração. Uma brincadeira cheia de ' +
-  'entusiasmo, que proporcionou aprendizagem, socialização e diversão para todos.';
+  'Por meio do Bingo do Alfabeto, as crianças tiveram a oportunidade de reconhecer e ' +
+  'identificar as letras, desenvolvendo a percepção visual, a atenção e a associação entre ' +
+  'letras e palavras. De forma lúdica e divertida, a atividade estimulou o aprendizado do ' +
+  'alfabeto, contribuindo para o desenvolvimento da linguagem e o contato inicial com a ' +
+  'leitura e a escrita.';
 
 const PAGE6 = {
   kicker: 'Projeto · brincadeiras e convivência',
@@ -73,30 +75,30 @@ const PAGE6 = {
 
 const PAGE7 = {
   kicker: 'Semana do Brincar · segunda brincadeira',
-  title: 'Bingo',
-  subtitle: 'atenção, números e concentração',
-  lead: 'Marcadores na mão e muita expectativa a cada pedra sorteada.',
-  heading: 'Bingo',
+  title: 'Bingo do Alfabeto',
+  subtitle: 'letras, atenção e primeiras leituras',
+  lead: 'Cada letra sorteada era uma descoberta — e uma comemoração.',
+  heading: 'Bingo do Alfabeto',
   text: TEXTO_BINGO,
   photos: [
     {
       file: '20-bingo-turma-jogando.jpg',
-      caption: 'A turma reunida, atenta às pedras do bingo',
+      caption: 'A turma reunida, atenta às letras sorteadas',
       role: 'wide',
     },
     {
       file: '21-bingo-cartela-menina.jpg',
-      caption: 'Cartela e marcadores prontos para a rodada',
+      caption: 'Cartela com letras e marcadores prontos para a rodada',
       role: 'tall',
     },
     {
       file: '22-bingo-turma-atenta.jpg',
-      caption: 'Concentração para não perder nenhum número',
+      caption: 'Concentração para reconhecer cada letra do alfabeto',
       role: 'tall',
     },
   ],
   footer: 'Turma do Integral 2 · Semana do Brincar',
-  footerRight: 'bingo',
+  footerRight: 'bingo do alfabeto',
 };
 
 /* ------------------- elementos decorativos de brincadeira ---------------- */
@@ -128,24 +130,50 @@ function drawVelhaIcon(ctx, x, y, s, color) {
   ctx.restore();
 }
 
-/** cartela de bingo com marcadores */
+/**
+ * Cartela de bingo do alfabeto: grade de cartelinha com letras (A, B, C) e
+ * marcadores redondos. Reforça que a brincadeira é com letras, não com números.
+ */
 function drawBingoIcon(ctx, x, y, s, color, dotColor) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
   ctx.strokeStyle = color;
-  ctx.lineWidth = 0.9;
-  roundRect(ctx, -5.5, -6, 11, 12, 1.6);
+  ctx.lineWidth = 0.85;
+  // cartela
+  roundRect(ctx, -6.2, -6.6, 12.4, 13.2, 1.8);
   ctx.stroke();
-  // grade 3 × 3 de pontinhos
-  ctx.fillStyle = dotColor || color;
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      ctx.beginPath();
-      ctx.arc(-3.4 + c * 3.4, -3.6 + r * 3.6, 1.05, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  // grade 3 × 3
+  ctx.lineWidth = 0.5;
+  for (let k = 1; k < 3; k++) {
+    ctx.beginPath();
+    ctx.moveTo(-6.2 + (12.4 / 3) * k, -6.6);
+    ctx.lineTo(-6.2 + (12.4 / 3) * k, 6.6);
+    ctx.moveTo(-6.2, -6.6 + (13.2 / 3) * k);
+    ctx.lineTo(6.2, -6.6 + (13.2 / 3) * k);
+    ctx.stroke();
   }
+  // letras em três casas + marcadores nas outras
+  ctx.fillStyle = color;
+  ctx.font = '3.4px J7';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const cell = 4.13;
+  const cx = (c) => -6.2 + cell * (c + 0.5);
+  const cy = (r) => -6.6 + (13.2 / 3) * (r + 0.5);
+  ctx.fillText('A', cx(0), cy(0) + 0.2);
+  ctx.fillText('B', cx(1), cy(1) + 0.2);
+  ctx.fillText('C', cx(2), cy(2) + 0.2);
+  if (dotColor) {
+    ctx.fillStyle = dotColor;
+    [[2, 0], [0, 1], [1, 2]].forEach(([c, r]) => {
+      ctx.beginPath();
+      ctx.arc(cx(c), cy(r), 1.55, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
   ctx.restore();
 }
 
