@@ -5,6 +5,8 @@
   "description": "Capa do portfólio escolar da Turma do Integral 2 — entrega final em PDF estático.",
   "main": "assets/portfolio-capa.pdf",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
     "build": "node tools/build-pdf.js"
   },
   "devDependencies": {

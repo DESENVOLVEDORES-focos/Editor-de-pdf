@@ -36,6 +36,16 @@ amarelo-sol `#EFB64B`, sálvia `#BBD2C2` e azul `#A6C7D0`.
 Tipografia: **Fraunces** (títulos), **Plus Jakarta Sans** (textos) e **Caveat**
 (assinatura à mão).
 
+## Visualizar (preview)
+
+```bash
+npm run dev      # http://localhost:3000
+```
+
+O servidor é apenas de visualização: a raiz `/` responde com o próprio
+`Content-Type: application/pdf`, então o navegador abre o documento no
+visualizador tradicional de PDF. Nenhum HTML, botão ou script é servido.
+
 ## Regerar o PDF (opcional)
 
 O PDF é vetorial, gerado por código, a partir de `tools/cover.js`.
@@ -51,6 +61,7 @@ assets/portfolio-capa.pdf   ← a entrega
 tools/cover.js         layout da capa (textos, cores, posições)
 tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
+server.js              servidor estático só para visualizar o PDF (preview)
 vendor/                gerador de PDF já incluído no projeto
 ```
 
