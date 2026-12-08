@@ -116,9 +116,14 @@ function drawPhotoBlock(ctx, entry, top, options = {}) {
     shadowTint = C.forest,
   } = options;
 
+  // REGRA DO PORTFÓLIO: as fotografias não levam legenda individual.
+  // O texto fica só no título e no parágrafo geral da atividade.
+  const showCaption = false;
+  const captionText = showCaption ? caption : '';
+
   const info = imageSize(entry.file);
   const capSize = captionFontSize(captionFont);
-  const captionBox = caption ? capSize * captionLines * 1.32 + 2 : 0;
+  const captionBox = captionText ? capSize * captionLines * 1.32 + 2 : 0;
   const aspect = info.width / info.height;
 
   // tamanho da foto: altura fixa (se informada) ou limitada pelos máximos
@@ -179,12 +184,12 @@ function drawPhotoBlock(ctx, entry, top, options = {}) {
 
   // legenda
   let bottom = y + frameH;
-  if (caption) {
+  if (captionText) {
     ctx.save();
     ctx.font = captionFont;
     ctx.fillStyle = captionColor;
     ctx.textAlign = 'center';
-    const lines = wrapText(ctx, caption, frameW + 6).slice(0, captionLines);
+    const lines = wrapText(ctx, captionText, frameW + 6).slice(0, captionLines);
     lines.forEach((line, i) => {
       ctx.fillText(line, centerX, bottom + gap + capSize * 0.85 + i * capSize * 1.32);
     });
@@ -349,7 +354,7 @@ function drawPage2(ctx, W, H) {
   // fotografias: o painel em destaque + a dupla diante da árvore
   const photoTop = ornY + 20;
   const colGap = 26;
-  const photoH = 384;
+  const photoH = 374;
   const frame = 5;
   const infoL = imageSize(PAGE2.foto1.file);
   const infoR = imageSize(PAGE2.foto2.file);
@@ -414,10 +419,10 @@ function drawPage3(ctx, W, H) {
 
   // grade de 4 fotos (2 × 2), cada uma com sua moldura e legenda curta
   const gridTop = introBottom + 24;
-  const photoH = 214;
+  const photoH = 246;
   const frame = 4.6;
-  const colGap = 36;
-  const rowGap = 26;
+  const colGap = 40;
+  const rowGap = 30;
   const photoW = (900 / 1600) * photoH; // todas as fotos da grade têm a mesma proporção
   const blockW = photoW + frame * 2;
   const gridW = blockW * 2 + colGap;
@@ -430,7 +435,7 @@ function drawPage3(ctx, W, H) {
     const bottom = drawPhotoBlock(ctx, photo, gridTop + row * (photoH + frame * 2 + rowGap), {
       height: photoH,
       maxWidth: photoW,
-      bottomLimit: 760,
+      bottomLimit: 764,
       caption: photo.caption,
       centerX: startX + col * (blockW + colGap) + blockW / 2,
       captionFont: '6.8px J6',

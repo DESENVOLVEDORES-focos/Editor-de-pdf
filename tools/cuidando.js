@@ -221,7 +221,7 @@ function drawPage4(ctx, W, H) {
   const photoTop = cardsBottom + 32;
   drawPhotoBlock(ctx, PAGE4.photo, photoTop, {
     maxWidth: W - pad * 2 - 22,
-    maxHeight: 360,
+    maxHeight: 392,
     bottomLimit: 776,
     caption: PAGE4.photo.caption,
     centerX: W / 2,

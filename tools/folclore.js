@@ -266,7 +266,7 @@ function drawPageFolclore(ctx, W, H) {
 
   // foto deitada em destaque
   const photoTop = textBottom + 26;
-  const mainW = 318;
+  const mainW = 340;
   const mainInfo = imageSize(PAGE_FOLCLORE.photos[0].file);
   const mainBottom = drawPhotoBlock(ctx, PAGE_FOLCLORE.photos[0], photoTop, {
     height: (mainInfo.height / mainInfo.width) * mainW,
@@ -280,9 +280,9 @@ function drawPageFolclore(ctx, W, H) {
   });
 
   // dois retratos lado a lado
-  const rowH = 168;
+  const rowH = 196;
   const frame = 4.6;
-  const gap = 28;
+  const gap = 30;
   const widths = PAGE_FOLCLORE.photos.slice(1).map((p) => {
     const info = imageSize(p.file);
     return (info.width / info.height) * rowH;
@@ -347,7 +347,7 @@ function drawPageFolclore2(ctx, W, H) {
 
   // composição editorial: uma foto grande à direita e duas empilhadas à esquerda
   const frame = 5;
-  const photosTop = 366;
+  const photosTop = 372;
   const leftW = 148;
   const rightW = 244;
   const leftH = 186;

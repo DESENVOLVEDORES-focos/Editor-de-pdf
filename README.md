@@ -52,6 +52,11 @@ As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
 suave, nas páginas 2 a 10.
 
+**As fotografias não levam legenda.** Elas falam por si: o texto de cada atividade
+é somente o título, o subtítulo, a frase de abertura, o parágrafo geral e a frase
+de encerramento. Nada de descrição individual, numeração ou identificação por foto
+(regra aplicada em `drawPhotoBlock`, em `tools/atividade.js`).
+
 ## O que a capa traz
 
 1. Cabeçalho discreto: “Portfólio Escolar” e o selo “Integral 2 · 2026”.
