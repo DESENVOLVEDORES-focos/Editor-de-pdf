@@ -469,5 +469,11 @@ module.exports = {
   loadPageImages,
   drawPage2,
   drawPage3,
+  // helpers reaproveitados por outras páginas do portfólio
+  imageSize,
+  preloadImages,
+  drawPhotoBlock,
+  drawTitleBlock,
+  drawParagraph,
   TEXTOS: { PAGE2, PAGE3, TEXTO_ATIVIDADE },
 };

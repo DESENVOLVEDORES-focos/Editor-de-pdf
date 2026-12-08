@@ -18,15 +18,15 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 3 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 4 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~970 KB (inclui as fotografias) |
+| Tamanho | ~2,9 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 3 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 4 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
-original (900 × 1600 e 1125 × 1385), sem recorte nem recompressão.
+original (900 × 1600, 1125 × 1385 e 1590 × 1125), sem recorte nem recompressão.
 
 ## Páginas
 
@@ -35,10 +35,13 @@ original (900 × 1600 e 1125 × 1385), sem recorte nem recompressão.
    original completo e as primeiras fotografias (o painel em destaque).
 3. **Laços que a turma construiu** — continuidade fotográfica (grade de 4), legendas
    e encerramento delicado da atividade.
+4. **Projeto Cuidando de Mim · Saúde e cuidados com o corpo** — abertura do projeto,
+   texto completo da atividade, os três pilares (higiene, alimentação e bem-estar)
+   em cartões com ícones desenhados à mão e a fotografia da turma em destaque.
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 e 3.
+suave, nas páginas 2, 3 e 4.
 
 ## O que a capa traz
 
@@ -123,6 +126,7 @@ assets/portfolio-capa.pdf   ← a entrega
 tools/cover.js         layout da capa (textos, cores, posições)
 tools/pdf-context.js   traduz o desenho para comandos vetoriais de PDF
 tools/build-pdf.js     gera o PDF final
+tools/cuidando.js      página 4 — Projeto Cuidando de Mim
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente

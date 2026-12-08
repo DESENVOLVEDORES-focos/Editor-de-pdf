@@ -249,6 +249,91 @@ function drawHeart(ctx, x, y, s, color) {
   ctx.restore();
 }
 
+/** maçã — alimentação saudável */
+function drawApple(ctx, x, y, s, color, leafColor) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.lineWidth = 1.15;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -5.5);
+  ctx.bezierCurveTo(-9, -11.5, -11.5, -1, -6.5, 6.5);
+  ctx.bezierCurveTo(-3.5, 11, -1.2, 11, 0, 8.6);
+  ctx.bezierCurveTo(1.2, 11, 3.5, 11, 6.5, 6.5);
+  ctx.bezierCurveTo(11.5, -1, 9, -11.5, 0, -5.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -6);
+  ctx.quadraticCurveTo(0.6, -10, 0.2, -13);
+  ctx.stroke();
+  // folhinha
+  ctx.strokeStyle = leafColor || color;
+  ctx.beginPath();
+  ctx.moveTo(0.4, -11.5);
+  ctx.bezierCurveTo(4, -17, 9.5, -15, 8.5, -11.5);
+  ctx.bezierCurveTo(6.5, -9.2, 2.5, -9.6, 0.4, -11.5);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** gota d'água — higiene */
+function drawDrop(ctx, x, y, s, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.15;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(0, -12);
+  ctx.bezierCurveTo(6.5, -4, 8.5, 0.5, 8.5, 3.5);
+  ctx.bezierCurveTo(8.5, 8.6, 4.7, 11.5, 0, 11.5);
+  ctx.bezierCurveTo(-4.7, 11.5, -8.5, 8.6, -8.5, 3.5);
+  ctx.bezierCurveTo(-8.5, 0.5, -6.5, -4, 0, -12);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** bolinhas de sabão — banho/higiene */
+function drawBubbles(ctx, x, y, s, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.1;
+  for (const [cx, cy, r] of [[-6, 3, 4.6], [3, -2, 6], [8, 6, 3.4]]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** sol — bem-estar / dia saudável */
+function drawSun(ctx, x, y, s, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.1;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(0, 0, 5.6, 0, Math.PI * 2);
+  ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const a = (Math.PI / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * 8.4, Math.sin(a) * 8.4);
+    ctx.lineTo(Math.cos(a) * 12, Math.sin(a) * 12);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /** arvorezinha desenhada à mão (tema da atividade) */
 function drawTree(ctx, x, y, s, color, leafColor) {
   ctx.save();
@@ -392,6 +477,10 @@ module.exports = {
   drawLeaf,
   drawHeart,
   drawHeartOutline,
+  drawApple,
+  drawDrop,
+  drawBubbles,
+  drawSun,
   drawTree,
   drawPageBackground,
   drawPageHeader,

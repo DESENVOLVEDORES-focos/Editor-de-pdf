@@ -14,6 +14,7 @@ const path = require('path');
 const { PdfContext, PDFDocument, FONT_DATA } = require('./pdf-context');
 const { drawCover, CONTENT } = require('./cover');
 const { loadPageImages, drawPage2, drawPage3 } = require('./atividade');
+const { loadPage4Images, drawPage4 } = require('./cuidando');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -23,6 +24,7 @@ const PAGES = [
   { name: 'capa', draw: (ctx, w, h) => drawCover(ctx, w, h) },
   { name: 'árvore da amizade — abertura', draw: (ctx, w, h) => drawPage2(ctx, w, h) },
   { name: 'árvore da amizade — registros', draw: (ctx, w, h) => drawPage3(ctx, w, h) },
+  { name: 'projeto cuidando de mim', draw: (ctx, w, h) => drawPage4(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -35,8 +37,9 @@ function buildPdf(file) {
       info: {
         Title: 'Portfólio — Turma do Integral 2',
         Author: 'Turma do Integral 2',
-        Subject: 'Portfólio escolar — capa e atividade Árvore da Amizade',
-        Keywords: 'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula',
+        Subject: 'Portfólio escolar — Árvore da Amizade e Projeto Cuidando de Mim',
+        Keywords:
+          'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde',
         Creator: 'Turma do Integral 2',
         Producer: 'Turma do Integral 2',
       },
@@ -67,6 +70,7 @@ function buildPdf(file) {
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   await loadPageImages();
+  await loadPage4Images();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);
   console.log(`PDF pronto: ${path.relative(process.cwd(), pdf)} (${kb} KB, ${PAGES.length} páginas)`);
