@@ -104,7 +104,7 @@ function drawBranch(ctx, x, y, s, angle, stem, leafColor, petal, heart) {
 function drawPageFinal(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Considerações finais', 20);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Considerações finais', 22);
 
   const cx = W / 2;
 

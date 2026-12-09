@@ -271,7 +271,7 @@ async function loadBrincarImages() {
 function drawPage6(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Semana do Brincar', 6);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Semana do Brincar', 8);
 
   // detalhes de jogos e infância nas margens
   drawConfetti(ctx, pad + 22, 108, 46, 10, 0.55);
@@ -354,7 +354,7 @@ function drawPage6(ctx, W, H) {
 function drawPage7(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Semana do Brincar', 7);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Semana do Brincar', 9);
 
   // detalhes de jogos e infância nas margens
   drawBingoIcon(ctx, pad + 20, 106, 1.05, hexToRgba(C.forest, 0.45), hexToRgba(C.terra, 0.7));

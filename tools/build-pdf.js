@@ -25,6 +25,7 @@ const { loadCriancasImages, drawPageCriancas, drawPageCriancas2 } = require('./c
 const { loadAfroImages, drawPageAfro, drawPageAfro2 } = require('./afro');
 const { loadRepublicaImages, drawPageRepublica } = require('./republica');
 const { drawPageFinal } = require('./final');
+const { drawPageIdentificacao, drawPageApresentacao } = require('./abertura');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -32,6 +33,8 @@ const H = 841.89;
 
 const PAGES = [
   { name: 'capa', draw: (ctx, w, h) => drawCover(ctx, w, h) },
+  { name: 'identificação do portfólio', draw: (ctx, w, h) => drawPageIdentificacao(ctx, w, h) },
+  { name: 'apresentação', draw: (ctx, w, h) => drawPageApresentacao(ctx, w, h) },
   { name: 'árvore da amizade — abertura', draw: (ctx, w, h) => drawPage2(ctx, w, h) },
   { name: 'árvore da amizade — registros', draw: (ctx, w, h) => drawPage3(ctx, w, h) },
   { name: 'cuidando de mim — corpo', draw: (ctx, w, h) => drawPage4(ctx, w, h) },

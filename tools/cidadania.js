@@ -196,7 +196,7 @@ async function loadCidadaniaImages() {
 function drawPageCidadania(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cidadania no Dia a Dia', 13);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cidadania no Dia a Dia', 15);
 
   // motivos de trânsito e sustentabilidade nas margens
   drawSignRound(ctx, pad + 26, 104, 1.45, hexToRgba(C.terra, 0.7), -0.12);
@@ -307,7 +307,7 @@ function drawPageCidadania(ctx, W, H) {
 function drawPageCidadania2(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cidadania no Dia a Dia', 14);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cidadania no Dia a Dia', 16);
 
   // margens: bicicleta em traço + faixa de pedestres
   drawCrosswalk(ctx, pad - 8, 96, 0.75, hexToRgba(C.terra, 0.35));

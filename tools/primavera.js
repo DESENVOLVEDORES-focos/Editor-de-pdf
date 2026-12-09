@@ -154,7 +154,7 @@ async function loadPrimaveraImages() {
 function drawPagePrimavera(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Primavera', 12);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Primavera', 14);
 
   // pólen suspenso ao fundo
   drawPollen(ctx, W, 20261);

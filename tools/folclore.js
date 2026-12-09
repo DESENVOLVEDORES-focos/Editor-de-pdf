@@ -237,7 +237,7 @@ function drawOrnament(ctx, W, y) {
 
 function drawPageFolclore(ctx, W, H) {
   const pad = 44;
-  const leadY = drawFolcloreOpening(ctx, W, pad, PAGE_FOLCLORE, 8);
+  const leadY = drawFolcloreOpening(ctx, W, pad, PAGE_FOLCLORE, 10);
 
   // texto — integral
   const textTop = leadY + 20;
@@ -302,7 +302,7 @@ function drawPageFolclore(ctx, W, H) {
 function drawPageFolclore2(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Folclore', 9);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Folclore', 11);
 
   // decoração discreta de folclore, só nas margens
   drawFlame(ctx, pad + 20, 104, 1.0, hexToRgba(C.sun, 0.45), hexToRgba(C.terra, 0.38));

@@ -18,13 +18,13 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 20 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 22 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~61 MB (inclui as fotografias) |
+| Tamanho | ~62 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 20 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 22 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
 original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 1600 × 1200 e 1600 × 900), sem recorte nem recompressão.
@@ -33,25 +33,43 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 1. **Capa** — PORTFÓLIO · TURMA 2 DO INTEGRAL · professora Maria José Amaral Ferreira,
    com a foto dela no selo circular do cartão.
-2. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
+2. **Identificação** — ficha institucional do projeto: Período Integral, professora
+   Maria José, Turma 2 do Integral, 2º e 3º ano, Escola Marisa Aparecida Pendeza,
+   projeto Ordin. e ano 2026. Sem texto de apresentação.
+3. **Apresentação** — o texto de abertura do portfólio, com destaque para a frase
+   final “Sejam bem-vindos à nossa história!”.
+4. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
    original completo e as primeiras fotografias (o painel em destaque).
-3. **Laços que a turma construiu** — continuidade fotográfica (grade de 4), legendas
-   e encerramento delicado da atividade.
-4. **Cuidando de Mim · Saúde e cuidados com o corpo** — abertura do projeto, texto
+5. **Laços que a turma construiu** — continuidade fotográfica (grade de 4) e
+   encerramento delicado da atividade.
+6. **Cuidando de Mim · Saúde e cuidados com o corpo** — abertura do projeto, texto
    completo da atividade, os três pilares (higiene, alimentação e bem-estar) em
    cartões com ícones desenhados à mão e a montagem de registros em destaque.
-5. **Cuidar do que sentimos · Cuidado com as emoções** — o texto completo sobre
+7. **Cuidar do que sentimos · Cuidado com as emoções** — o texto completo sobre
    reconhecer, compreender e expressar os sentimentos, os três gestos do cuidado
    emocional e, por último, a fotografia da turma encerrando o projeto.
-6. **Semana do Brincar · Jogo da Velha** — abertura da seção com o texto
+8. **Semana do Brincar · Jogo da Velha** — abertura da seção com o texto
    completo da brincadeira, composição com as três fotografias das duplas.
-7. **Semana do Brincar · Bingo do Alfabeto** — seção própria para a segunda
+9. **Semana do Brincar · Bingo do Alfabeto** — seção própria para a segunda
    brincadeira (reconhecimento das letras), texto integral, a foto panorâmica da
    turma e as duas fotos em pé.
+10. **Folclore · lendas e cultura popular** — abertura da seção com o Boitatá.
+11. **Folclore · continuação** — “Nossa atividade na prática!”, só fotografias.
+12. **Confecção do Pião Folclórico** — encerramento da sequência de folclore.
+13. **7 de Setembro · Cobra-Ilhoa** — desfile cívico e preservação da fauna.
+14. **Primavera e Sustentabilidade** — flores, borboletas e polinização.
+15. **Cidadania no Dia a Dia** — trânsito, regras e sustentabilidade.
+16. **Cidadania no Dia a Dia — registros** — continuação só com fotografias.
+17. **Dia das Crianças** — jogos, brincadeiras e interclasse.
+18. **Dia das Crianças — registros** — continuação só com fotografias.
+19. **Cultura Afro-Brasileira** — sabores, tradições e identidade.
+20. **Cultura Afro-Brasileira — registros** — continuação só com fotografias.
+21. **Proclamação da República** — bandeiras em mosaico e barquinhos de origami.
+22. **Considerações finais** — encerramento afetivo, com a assinatura da professora.
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 a 20.
+suave, nas páginas 4 a 22.
 
 **As fotografias não levam legenda.** Elas falam por si: o texto de cada atividade
 é somente o título, o subtítulo, a frase de abertura, o parágrafo geral e a frase
@@ -63,7 +81,7 @@ de encerramento. Nada de descrição individual, numeração ou identificação 
 1. Cabeçalho discreto: “Portfólio Escolar” e o selo “Turma 2 do Integral · 2026”.
 2. **PORTFÓLIO** em serifa editorial grande, com traço terracota feito à mão.
 3. **TURMA 2 DO INTEGRAL** em versalete espaçado.
-4. Cartão da **professora Maria José Amaral Ferreira**, com selo de iniciais.
+4. Cartão da **professora Maria José Amaral Ferreira**, com a foto da professora no selo circular.
 5. Frase inspiradora sobre aprendizagem, curiosidade e criatividade.
 6. Rodapé com o ano letivo e a assinatura “Feito com carinho pela turma”.
 
@@ -151,7 +169,8 @@ tools/cidadania.js     páginas 13–14 — Cidadania no Dia a Dia (trânsito)
 tools/criancas.js      páginas 15–16 — Dia das Crianças (interclasse)
 tools/afro.js          páginas 17–18 — Cultura Afro-Brasileira
 tools/republica.js     página 19 — Proclamação da República
-tools/final.js         página 20 — Considerações finais (encerramento)
+tools/final.js         página 22 — Considerações finais (encerramento)
+tools/abertura.js      páginas 2–3 — Identificação e Apresentação
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente

@@ -198,7 +198,7 @@ async function loadSetembroImages() {
 function drawPageSetembro(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · 7 de Setembro', 11);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · 7 de Setembro', 13);
 
   // detalhes de fauna e preservação nas margens
   drawCobraIlhoa(ctx, pad + 30, 100, 1.55, hexToRgba(C.forest, 0.55), hexToRgba(C.terra, 0.7));

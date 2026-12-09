@@ -165,7 +165,7 @@ async function loadPiaoImages() {
 function drawPage8(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Confecção do Pião Folclórico', 10);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Confecção do Pião Folclórico', 12);
 
   // detalhes folclóricos nas margens
   drawTopsMotif(ctx, pad + 24, 104, hexToRgba(C.terra, 0.5), hexToRgba(C.sun, 0.75));

@@ -306,7 +306,7 @@ async function loadPageImages() {
 function drawPage2(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Árvore da Amizade', 2);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Árvore da Amizade', 4);
 
   // detalhes de natureza
   drawTree(ctx, pad + 22, 100, 0.72, hexToRgba(C.forest, 0.26), hexToRgba(C.forest, 0.18));
@@ -397,7 +397,7 @@ function drawPage2(ctx, W, H) {
 function drawPage3(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Árvore da Amizade', 3);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Árvore da Amizade', 5);
 
   drawTree(ctx, W - pad - 22, 102, 0.7, hexToRgba(C.forest, 0.24), hexToRgba(C.forest, 0.17));
   drawSparkle(ctx, pad + 26, 98, 0.6, hexToRgba(C.sun, 0.9));

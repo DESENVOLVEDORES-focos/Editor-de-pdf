@@ -176,7 +176,7 @@ async function loadAfroImages() {
 function drawPageAfro(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cultura Afro-Brasileira', 17);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cultura Afro-Brasileira', 19);
 
   // faixas de padrão geométrico discretas no alto
   drawPatternBand(ctx, pad + 14, 96, 58, 11, hexToRgba(C.terra, 0.42), hexToRgba(C.sun, 0.5), 11);
@@ -265,7 +265,7 @@ function drawPageAfro(ctx, W, H) {
 function drawPageAfro2(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cultura Afro-Brasileira', 18);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Cultura Afro-Brasileira', 20);
 
   drawPatternBand(ctx, pad + 6, 96, 52, 10, hexToRgba(C.terra, 0.35), hexToRgba(C.sun, 0.4), 15);
   drawPatternBand(ctx, W - pad - 58, 96, 52, 10, hexToRgba(C.forest, 0.3), hexToRgba(C.terra, 0.35), 27);

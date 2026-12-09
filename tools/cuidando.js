@@ -193,7 +193,7 @@ async function loadPage4Images() {
 function drawPage4(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Projeto Cuidando de Mim', 4);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Projeto Cuidando de Mim', 6);
 
   // detalhes de saúde e bem-estar nas margens
   drawDrop(ctx, pad + 20, 100, 0.62, hexToRgba(C.sky, 1));
@@ -242,7 +242,7 @@ function drawPage4(ctx, W, H) {
 function drawPage5(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Projeto Cuidando de Mim', 5);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Projeto Cuidando de Mim', 7);
 
   // detalhes afetivos nas margens
   drawHeart(ctx, pad + 18, 104, 0.78, hexToRgba(C.terra, 0.42));

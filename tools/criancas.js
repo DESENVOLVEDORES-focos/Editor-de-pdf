@@ -172,7 +172,7 @@ async function loadCriancasImages() {
 function drawPageCriancas(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Dia das Crianças', 15);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Dia das Crianças', 17);
 
   // motivos de brinquedo nas margens superiores
   drawBall(ctx, pad + 26, 104, 1.5, hexToRgba(C.terra, 0.7), hexToRgba(C.terraSoft, 0.35));
@@ -266,7 +266,7 @@ function drawPageCriancas(ctx, W, H) {
 function drawPageCriancas2(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Dia das Crianças', 16);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Dia das Crianças', 18);
 
   // margens: bola e peão em traço
   drawBall(ctx, pad - 10, 100, 0.9, hexToRgba(C.terra, 0.35), 'rgba(0,0,0,0)');

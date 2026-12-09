@@ -188,7 +188,7 @@ async function loadRepublicaImages() {
 function drawPageRepublica(ctx, W, H) {
   const pad = 44;
   drawPageBackground(ctx, W, H);
-  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Proclamação da República', 19);
+  drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Proclamação da República', 21);
 
   // motivos da bandeira e do origami nas margens superiores
   drawFlagMosaic(ctx, pad + 28, 106, 1.35, -0.04);
