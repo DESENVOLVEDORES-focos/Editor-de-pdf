@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 14 páginas A4, ~39 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 16 páginas A4, ~52 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 
@@ -24,6 +24,8 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 12 | Primavera e Sustentabilidade — flores, borboletas e polinização |
 | 13 | Cidadania no Dia a Dia — trânsito, regras e sustentabilidade |
 | 14 | Cidadania no Dia a Dia — registros da atividade |
+| 15 | Dia das Crianças — jogos, brincadeiras e interclasse |
+| 16 | Dia das Crianças — registros da semana |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no
 tamanho original e as fontes embutidas — pronto para abrir, imprimir e compartilhar.

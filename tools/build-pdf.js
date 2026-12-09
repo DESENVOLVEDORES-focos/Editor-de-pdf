@@ -21,6 +21,7 @@ const { loadFolcloreImages, drawPageFolclore, drawPageFolclore2 } = require('./f
 const { loadSetembroImages, drawPageSetembro } = require('./setembro');
 const { loadPrimaveraImages, drawPagePrimavera } = require('./primavera');
 const { loadCidadaniaImages, drawPageCidadania, drawPageCidadania2 } = require('./cidadania');
+const { loadCriancasImages, drawPageCriancas, drawPageCriancas2 } = require('./criancas');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -41,6 +42,8 @@ const PAGES = [
   { name: 'primavera e sustentabilidade', draw: (ctx, w, h) => drawPagePrimavera(ctx, w, h) },
   { name: 'cidadania no dia a dia', draw: (ctx, w, h) => drawPageCidadania(ctx, w, h) },
   { name: 'cidadania — registros', draw: (ctx, w, h) => drawPageCidadania2(ctx, w, h) },
+  { name: 'dia das crianças — interclasse', draw: (ctx, w, h) => drawPageCriancas(ctx, w, h) },
+  { name: 'dia das crianças — registros', draw: (ctx, w, h) => drawPageCriancas2(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -92,6 +95,7 @@ function buildPdf(file) {
   await loadSetembroImages();
   await loadPrimaveraImages();
   await loadCidadaniaImages();
+  await loadCriancasImages();
   await loadPiaoImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);
