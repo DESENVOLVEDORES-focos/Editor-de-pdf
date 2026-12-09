@@ -19,6 +19,7 @@ const { loadBrincarImages, drawPage6, drawPage7 } = require('./brincar');
 const { loadPiaoImages, drawPage8 } = require('./piao');
 const { loadFolcloreImages, drawPageFolclore, drawPageFolclore2 } = require('./folclore');
 const { loadSetembroImages, drawPageSetembro } = require('./setembro');
+const { loadPrimaveraImages, drawPagePrimavera } = require('./primavera');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -36,6 +37,7 @@ const PAGES = [
   { name: 'folclore — continuação (Nossa atividade na prática!)', draw: (ctx, w, h) => drawPageFolclore2(ctx, w, h) },
   { name: 'confecção do pião folclórico', draw: (ctx, w, h) => drawPage8(ctx, w, h) },
   { name: '7 de setembro — cobra-ilhoa', draw: (ctx, w, h) => drawPageSetembro(ctx, w, h) },
+  { name: 'primavera e sustentabilidade', draw: (ctx, w, h) => drawPagePrimavera(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -85,6 +87,7 @@ function buildPdf(file) {
   await loadBrincarImages();
   await loadFolcloreImages();
   await loadSetembroImages();
+  await loadPrimaveraImages();
   await loadPiaoImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);
