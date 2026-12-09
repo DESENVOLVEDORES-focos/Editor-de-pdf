@@ -11,7 +11,7 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | Página | Conteúdo |
 | --- | --- |
 | 1 | Capa — PORTFÓLIO · TURMA 2 DO INTEGRAL · prof. Maria José Amaral Ferreira |
-| 2 | Identificação — Período Integral · prof. Maria José · Turma 2 do Integral · 2º e 3º ano · Escola Marisa Aparecida Pendeza · Ordin. · 2026 |
+| 2 | Identificação — Período Integral · prof. Maria José · Turma 2 do Integral · 2º e 3º ano · Escola Marisa Aparecida Pendeza · ODIN · 2026 |
 | 3 | Apresentação — texto de abertura, com “Sejam bem-vindos à nossa história!” |
 | 4 | Árvore da Amizade · Primeiro dia de aula — texto completo + painel e dupla de amigos |
 | 5 | Laços que a turma construiu — grade com as demais fotografias e encerramento |

@@ -36,7 +36,7 @@ const IDENTIFICACAO = {
     { label: 'Turma', value: 'Turma 2 do Integral' },
     { label: 'Ano escolar', value: '2º e 3º ano' },
     { label: 'Instituição', value: 'Escola Marisa Aparecida Pendeza' },
-    { label: 'Projeto', value: 'Ordin.' },
+    { label: 'Projeto', value: 'ODIN' },
     { label: 'Ano', value: '2026' },
   ],
   footer: 'Turma 2 do Integral · ano letivo 2026',

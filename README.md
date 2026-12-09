@@ -36,7 +36,7 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
    com a foto dela no selo circular do cartão.
 2. **Identificação** — ficha institucional do projeto: Período Integral, professora
    Maria José, Turma 2 do Integral, 2º e 3º ano, Escola Marisa Aparecida Pendeza,
-   projeto Ordin. e ano 2026. Sem texto de apresentação.
+   projeto ODIN e ano 2026. Sem texto de apresentação.
 3. **Apresentação** — o texto de abertura do portfólio, com destaque para a frase
    final “Sejam bem-vindos à nossa história!”.
 4. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
