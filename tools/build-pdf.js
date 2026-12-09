@@ -27,8 +27,14 @@ const { loadRepublicaImages, drawPageRepublica } = require('./republica');
 const { drawPageFinal } = require('./final');
 const { drawPageIdentificacao, drawPageApresentacao } = require('./abertura');
 const { setBackgroundHook } = require('./ui');
-const { themeFor, drawThemeBackground, drawReadingVeil, drawThemeDecor } = require('./temas');
-const { loadDecor } = require('./decor');
+const {
+  themeFor,
+  drawThemeBackground,
+  drawReadingVeil,
+  drawFrame,
+  drawWatermark,
+} = require('./temas');
+const { loadDecor, drawThemeDecor, cornerCluster, sideColumn } = require('./decor');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -91,21 +97,46 @@ function buildPdf(file) {
       if (index > 0) doc.addPage({ size: [W, H], margin: 0 });
       const ctx = new PdfContext(doc, fontMap);
 
-      // tema visual desta página: fundo, véu de leitura e recortes nas margens
+      // ---- tema visual desta página -------------------------------------
       const theme = themeFor(index + 1);
+
       setBackgroundHook(theme ? (c, w, h) => {
         drawThemeBackground(c, w, h, theme.palette);
         if (theme.veil !== false) drawReadingVeil(c, w, h, theme.palette.veil || {});
       } : null);
 
       page.draw(ctx, W, H);
+      setBackgroundHook(null);
 
-      // os recortes entram depois do conteúdo, mas só nas margens
-      if (theme && theme.slots) {
-        const slots = theme.slots(W);
-        drawThemeDecor(ctx, W, H, slots, index * 37 + 11);
+      if (theme) {
+        // moldura editorial
+        if (theme.frame !== false) drawFrame(ctx, W, H, '#1E4B3E');
+
+        // recorte translúcido ao fundo, criando profundidade
+        if (theme.watermark) {
+          const wm = theme.watermark;
+          drawWatermark(ctx, wm.x, wm.y, wm.group, wm.size, wm.alpha, wm.rot, index);
+        }
+
+        // arranjos de canto + colunas laterais
+        if (theme.groups && theme.groups.length) {
+          const g0 = theme.groups[0];
+          const g1 = theme.groups[1] || theme.groups[0];
+          const seed = index * 53 + 7;
+
+          // arranjos de canto entram pela borda; colunas ficam entre o texto
+          // e o rodapé, longe das fotografias (que ocupam o miolo)
+          const slots = [
+            // só nos cantos de baixo: o topo já tem os motivos desenhados
+            // por cada atividade e o cabeçalho do portfólio
+            ...cornerCluster(W, H, 'bl', g1, { base: 24, inset: 30, seed }),
+            ...cornerCluster(W, H, 'br', g0, { base: 22, inset: 32, seed: seed + 3 }),
+            ...sideColumn(W, H, 'l', g1, { top: 350, bottom: H - 150, count: 2, minSize: 16, maxSize: 24, seed }),
+            ...sideColumn(W, H, 'r', g0, { top: 370, bottom: H - 140, count: 2, minSize: 16, maxSize: 25, seed: seed + 5 }),
+          ];
+          drawThemeDecor(ctx, W, H, slots, seed * 3 + 1);
+        }
       }
-
       setBackgroundHook(null);
     });
 

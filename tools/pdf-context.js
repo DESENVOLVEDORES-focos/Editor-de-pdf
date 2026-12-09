@@ -657,11 +657,15 @@ class PdfContext {
       width: Math.abs(sx * w),
       height: Math.abs(sy * h),
     };
-    // respeita a transparência do contexto (usada nos recortes decorativos)
-    if (this.globalAlpha < 1) opts.opacity = Math.max(0, this.globalAlpha);
 
     const px = this._pt(x, y);
     doc.save();
+    // o PDFKit ignora `opacity` em imagens: a transparência vem do
+    // estado gráfico (ExtGState), aplicado antes de desenhar o XObject
+    if (this.globalAlpha < 1) {
+      const a = Math.max(0, Math.min(1, this.globalAlpha));
+      if (typeof doc.opacity === 'function') doc.opacity(a);
+    }
     doc.image(source, px.x, px.y, opts);
     doc.restore();
   }

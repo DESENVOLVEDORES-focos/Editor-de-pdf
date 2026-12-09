@@ -1,158 +1,104 @@
 'use strict';
 /**
- * Identidade visual de cada página.
+ * Identidade visual de cada página do portfólio (22 páginas).
  *
  * Cada página recebe:
- *   • um fundo próprio (degradê + manchas), escolhido pelo tema da atividade;
- *   • um véu de leitura sobre a faixa do título e do texto;
- *   • recortes reais (letras, estrelas, flores, frutas, carinhas, bolas,
- *     X e O, elementos afro) distribuídos nas margens.
+ *   • paleta própria (degradê + manchas de cor) escolhida pelo assunto;
+ *   • véu de leitura sobre a faixa do título/texto;
+ *   • moldura fina;
+ *   • um recorte grande e translúcido ao fundo (profundidade);
+ *   • arranjos de canto e colunas laterais com recortes reais do tema.
  *
- * O número é a posição final no PDF (22 páginas).
+ * Os grupos de recortes vêm de assets/decor (letras, estrelas, flores, frutas,
+ * carinhas, futebol, jogo da velha, cultura afro).
  */
-const { drawThemeBackground, drawReadingVeil, drawThemeDecor } = require('./decor');
+const {
+  drawThemeBackground,
+  drawReadingVeil,
+  drawFrame,
+  drawWatermark,
+} = require('./decor');
 
 /* ------------------------------- paletas -------------------------------- */
 
 const P = {
   capa: { from: '#FDF6EC', to: '#F8E7D2', bloomA: '#EFB64B', bloomB: '#E7B69B', bloomC: '#BBD2C2' },
-  papel: { from: '#FBF6EE', to: '#F3EADB', bloomA: '#CBDCC9', bloomB: '#E7B69B', bloomC: '#EFD9A8' },
-  amizade: { from: '#F3F7EC', to: '#E3EEDD', bloomA: '#CBDCC9', bloomB: '#EFB64B', bloomC: '#E7B69B' },
-  corpo: { from: '#EEF6F1', to: '#DDEBE4', bloomA: '#A6C7D0', bloomB: '#CBDCC9', bloomC: '#EFD9A8' },
-  emocao: { from: '#FBF0EE', to: '#F5E1E6', bloomA: '#E7B69B', bloomB: '#F6D7C4', bloomC: '#D9C7E8' },
-  velha: { from: '#F0F6F6', to: '#DCEBEC', bloomA: '#7FC6C6', bloomB: '#A6C7D0', bloomC: '#EFD9A8' },
-  alfabeto: { from: '#FBF4EC', to: '#F6E6D3', bloomA: '#EFB64B', bloomB: '#E7B69B', bloomC: '#A6C7D0' },
-  folclore: { from: '#FCF3E6', to: '#F6E2C6', bloomA: '#EFB64B', bloomB: '#CB7148', bloomC: '#CBDCC9' },
-  piao: { from: '#FCF2E9', to: '#F5DFCF', bloomA: '#CB7148', bloomB: '#EFB64B', bloomC: '#CBDCC9' },
-  setembro: { from: '#EEF6EC', to: '#DCEBD8', bloomA: '#8FBF74', bloomB: '#EFB64B', bloomC: '#A6C7D0' },
-  primavera: { from: '#FBF1F4', to: '#F1E6F1', bloomA: '#F2A7C3', bloomB: '#CBDCC9', bloomC: '#EFB64B' },
-  cidadania: { from: '#EFF4F7', to: '#DEE9EF', bloomA: '#A6C7D0', bloomB: '#EFB64B', bloomC: '#CBDCC9' },
-  criancas: { from: '#FBF2E8', to: '#F6E4D0', bloomA: '#EFB64B', bloomB: '#F2A7C3', bloomC: '#A6C7D0' },
-  afro: { from: '#FCF2E4', to: '#F4E0C4', bloomA: '#CB7148', bloomB: '#EFB64B', bloomC: '#8FBF74' },
-  republica: { from: '#F2F6EA', to: '#E2EDD9', bloomA: '#F2C230', bloomB: '#25408A', bloomC: '#1E7A45' },
-  final: { from: '#FBF3EC', to: '#F3E7DA', bloomA: '#E7B69B', bloomB: '#CBDCC9', bloomC: '#EFB64B' },
+  papel: { from: '#FDF7F0', to: '#F4EADA', bloomA: '#CBDCC9', bloomB: '#E7B69B', bloomC: '#EFD9A8' },
+  amizade: { from: '#F4F8EE', to: '#DFEDD9', bloomA: '#A8CE9A', bloomB: '#EFB64B', bloomC: '#E7B69B' },
+  corpo: { from: '#EFF7F2', to: '#DAEBE2', bloomA: '#A6C7D0', bloomB: '#A8CE9A', bloomC: '#F2D98F' },
+  emocao: { from: '#FDF1EF', to: '#F6DDE3', bloomA: '#F0AE9E', bloomB: '#F6D7C4', bloomC: '#D9C7E8' },
+  velha: { from: '#F1F7F7', to: '#D9EAEB', bloomA: '#7FC6C6', bloomB: '#A6C7D0', bloomC: '#F2D98F' },
+  alfabeto: { from: '#FCF4EB', to: '#F6E3CC', bloomA: '#EFB64B', bloomB: '#E7B69B', bloomC: '#A6C7D0' },
+  folclore: { from: '#FDF4E5', to: '#F7DFBF', bloomA: '#EFB64B', bloomB: '#CB7148', bloomC: '#CBDCC9' },
+  piao: { from: '#FDF3EA', to: '#F6DCC9', bloomA: '#CB7148', bloomB: '#EFB64B', bloomC: '#CBDCC9' },
+  setembro: { from: '#EFF7EC', to: '#D8EBD3', bloomA: '#8FBF74', bloomB: '#EFB64B', bloomC: '#A6C7D0' },
+  primavera: { from: '#FDF2F6', to: '#F2E3F1', bloomA: '#F2A7C3', bloomB: '#A8CE9A', bloomC: '#F2D98F' },
+  cidadania: { from: '#F0F5F8', to: '#DCE8EF', bloomA: '#A6C7D0', bloomB: '#EFB64B', bloomC: '#A8CE9A' },
+  criancas: { from: '#FDF3E9', to: '#F7E2CB', bloomA: '#EFB64B', bloomB: '#F2A7C3', bloomC: '#A6C7D0' },
+  afro: { from: '#FDF3E3', to: '#F5DDBE', bloomA: '#CB7148', bloomB: '#EFB64B', bloomC: '#8FBF74' },
+  republica: { from: '#F3F7EA', to: '#DEEBD5', bloomA: '#F2C230', bloomB: '#4A67B0', bloomC: '#2E9A5C' },
+  final: { from: '#FDF4ED', to: '#F4E5D6', bloomA: '#E7B69B', bloomB: '#CBDCC9', bloomC: '#EFB64B' },
 };
 
-/* --------------------- recortes por página (margens) --------------------- */
+/* --------------------- decoração de cada página -------------------------- */
 
 /**
- * Posições pensadas para as margens laterais (x entre 20 e 30 pt à esquerda,
- * W-30 à direita), longe do texto e das fotos.
+ * Cada entrada define a paleta, o véu, o recorte de fundo (watermark) e os
+ * grupos usados. As posições concretas são calculadas pelo build, com
+ * `buildDecor`, para manter o mesmo padrão de composição em todas as páginas.
  */
-function sideSlots(W, entries) {
-  return entries.map(([side, y, group, size, rot, alpha]) => ({
-    group,
-    x: side === 'l' ? 24 : W - 24,
-    y,
-    size,
-    rot: rot || 0,
-    alpha: alpha != null ? alpha : 0.9,
-    jitter: 7,
-    rotJitter: 0.22,
-  }));
-}
-
-/** cada linha: [grupos, montaSlots(W)] */
 const THEMES = {
-  1: { palette: P.capa, veil: false, slots: () => [] },
-  2: { palette: P.papel, slots: (W) => sideSlots(W, [
-        ['l', 300, 'letra', 20], ['r', 340, 'letra', 18],
-        ['l', 620, 'letra', 22], ['r', 660, 'letra', 17],
-      ]) },
-  3: { palette: P.papel, slots: (W) => sideSlots(W, [
-        ['l', 330, 'flor', 22], ['r', 380, 'letra', 19],
-        ['l', 600, 'letra', 20], ['r', 640, 'flor', 20],
-      ]) },
+  1: { palette: P.capa, frame: false, watermark: null },
+
+  // 2-3 identificação e apresentação
+  2: { palette: P.papel, groups: ['letra', 'flor'], watermark: { group: 'letra', size: 210, alpha: 0.055, x: 486, y: 700, rot: -0.2 } },
+  3: { palette: P.papel, groups: ['letra', 'flor'], watermark: { group: 'flor', size: 200, alpha: 0.07, x: 108, y: 700, rot: 0.25 } },
+
   // 4-5 Árvore da Amizade
-  4: { palette: P.amizade, slots: (W) => sideSlots(W, [
-        ['l', 320, 'flor', 21], ['r', 360, 'flor', 18],
-        ['l', 660, 'flor', 19], ['r', 700, 'flor', 17],
-      ]) },
-  5: { palette: P.amizade, slots: (W) => sideSlots(W, [
-        ['l', 300, 'flor', 19], ['r', 420, 'flor', 21], ['l', 680, 'flor', 18],
-      ]) },
-  // 6-7 Cuidando de Mim (corpo/alimentação e emoções)
-  6: { palette: P.corpo, slots: (W) => sideSlots(W, [
-        ['l', 300, 'fruta', 26], ['r', 330, 'fruta', 24],
-        ['l', 640, 'fruta', 27], ['r', 690, 'fruta', 22],
-      ]) },
-  7: { palette: P.emocao, slots: (W) => sideSlots(W, [
-        ['l', 300, 'carinha', 24], ['r', 330, 'carinha', 22],
-        ['l', 640, 'carinha', 23], ['r', 670, 'carinha', 21],
-      ]) },
+  4: { palette: P.amizade, groups: ['flor'], watermark: { group: 'flor', size: 180, alpha: 0.08, x: 500, y: 700, rot: 0.2 } },
+  5: { palette: P.amizade, groups: ['flor'], watermark: { group: 'flor', size: 180, alpha: 0.08, x: 96, y: 700, rot: -0.3 } },
+
+  // 6-7 Cuidando de Mim (alimentação / emoções)
+  6: { palette: P.corpo, groups: ['fruta'], watermark: { group: 'fruta', size: 170, alpha: 0.09, x: 500, y: 706, rot: 0.15 } },
+  7: { palette: P.emocao, groups: ['carinha'], watermark: { group: 'carinha', size: 175, alpha: 0.09, x: 96, y: 700, rot: -0.15 } },
+
   // 8-9 Semana do Brincar (jogo da velha / bingo do alfabeto)
-  8: { palette: P.velha, slots: (W) => sideSlots(W, [
-        ['l', 310, 'velha', 24], ['r', 350, 'velha', 21],
-        ['l', 650, 'velha', 26], ['r', 690, 'velha', 20],
-      ]) },
-  9: { palette: P.alfabeto, slots: (W) => sideSlots(W, [
-        ['l', 300, 'letra', 27], ['r', 320, 'letra', 24],
-        ['l', 620, 'letra', 29], ['r', 660, 'letra', 25],
-        ['l', 770, 'letra', 22],
-      ]) },
-  // 10-11 Folclore
-  10: { palette: P.folclore, slots: (W) => sideSlots(W, [
-        ['l', 310, 'estrela', 20], ['r', 350, 'estrela', 18],
-        ['l', 660, 'estrela', 19], ['r', 700, 'estrela', 21],
-      ]) },
-  11: { palette: P.folclore, slots: (W) => sideSlots(W, [
-        ['l', 330, 'estrela', 21], ['r', 380, 'estrela', 19], ['l', 680, 'estrela', 22],
-      ]) },
+  8: { palette: P.velha, groups: ['velha'], watermark: { group: 'velha', size: 170, alpha: 0.08, x: 500, y: 700, rot: 0.2 } },
+  9: { palette: P.alfabeto, groups: ['letra'], watermark: { group: 'letra', size: 205, alpha: 0.07, x: 100, y: 700, rot: -0.2 } },
+
+  // 10-11 Folclore (Boitatá)
+  10: { palette: P.folclore, groups: ['estrela'], watermark: { group: 'estrela', size: 180, alpha: 0.08, x: 500, y: 700, rot: 0.3 } },
+  11: { palette: P.folclore, groups: ['estrela'], watermark: { group: 'estrela', size: 180, alpha: 0.08, x: 96, y: 700, rot: -0.25 } },
+
   // 12 Pião Folclórico
-  12: { palette: P.piao, slots: (W) => sideSlots(W, [
-        ['l', 320, 'estrela', 20], ['r', 360, 'flor', 19],
-        ['l', 660, 'flor', 18], ['r', 690, 'estrela', 21],
-      ]) },
-  // 13 7 de Setembro
-  13: { palette: P.setembro, slots: (W) => sideSlots(W, [
-        ['l', 310, 'flor', 22], ['r', 350, 'flor', 20],
-        ['l', 650, 'flor', 21], ['r', 690, 'flor', 19],
-      ]) },
+  12: { palette: P.piao, groups: ['estrela', 'flor'], watermark: { group: 'estrela', size: 185, alpha: 0.08, x: 492, y: 694, rot: 0.2 } },
+
+  // 13 7 de Setembro (Cobra-Ilhoa)
+  13: { palette: P.setembro, groups: ['flor'], watermark: { group: 'flor', size: 185, alpha: 0.08, x: 96, y: 700, rot: 0.2 } },
+
   // 14 Primavera e Sustentabilidade
-  14: { palette: P.primavera, slots: (W) => sideSlots(W, [
-        ['l', 300, 'flor', 28], ['r', 330, 'flor', 25],
-        ['l', 620, 'flor', 29], ['r', 660, 'flor', 26],
-        ['l', 770, 'flor', 23],
-      ]) },
-  // 15-16 Cidadania
-  15: { palette: P.cidadania, slots: (W) => sideSlots(W, [
-        ['l', 320, 'velha', 20], ['r', 380, 'letra', 19], ['l', 690, 'letra', 21],
-      ]) },
-  16: { palette: P.cidadania, slots: (W) => sideSlots(W, [
-        ['l', 310, 'velha', 21], ['r', 350, 'velha', 19], ['l', 680, 'letra', 20],
-      ]) },
+  14: { palette: P.primavera, groups: ['flor'], watermark: { group: 'flor', size: 205, alpha: 0.09, x: 496, y: 700, rot: -0.2 } },
+
+  // 15-16 Cidadania no Dia a Dia
+  15: { palette: P.cidadania, groups: ['velha', 'letra'], watermark: { group: 'velha', size: 175, alpha: 0.07, x: 494, y: 700, rot: 0.25 } },
+  16: { palette: P.cidadania, groups: ['velha', 'letra'], watermark: { group: 'letra', size: 195, alpha: 0.07, x: 100, y: 700, rot: -0.2 } },
+
   // 17-18 Dia das Crianças
-  17: { palette: P.criancas, slots: (W) => sideSlots(W, [
-        ['l', 300, 'futebol', 24], ['r', 340, 'futebol', 22],
-        ['l', 650, 'futebol', 25], ['r', 690, 'futebol', 21],
-      ]) },
-  18: { palette: P.criancas, slots: (W) => sideSlots(W, [
-        ['l', 320, 'futebol', 22], ['r', 380, 'futebol', 24], ['l', 690, 'futebol', 20],
-      ]) },
+  17: { palette: P.criancas, groups: ['futebol'], watermark: { group: 'futebol', size: 165, alpha: 0.08, x: 498, y: 704, rot: 0.2 } },
+  18: { palette: P.criancas, groups: ['futebol'], watermark: { group: 'futebol', size: 170, alpha: 0.08, x: 96, y: 700, rot: -0.25 } },
+
   // 19-20 Cultura Afro-Brasileira
-  19: { palette: P.afro, slots: (W) => sideSlots(W, [
-        ['l', 300, 'afro', 34], ['r', 350, 'afro', 30],
-        ['l', 620, 'afro', 36], ['r', 660, 'afro', 28],
-      ]) },
-  20: { palette: P.afro, slots: (W) => sideSlots(W, [
-        ['l', 330, 'afro', 32], ['r', 400, 'afro', 34], ['l', 690, 'afro', 30],
-      ]) },
+  19: { palette: P.afro, groups: ['afro'], watermark: { group: 'afro', size: 190, alpha: 0.1, x: 496, y: 700, rot: 0.1 } },
+  20: { palette: P.afro, groups: ['afro'], watermark: { group: 'afro', size: 185, alpha: 0.1, x: 100, y: 698, rot: -0.12 } },
+
   // 21 Proclamação da República
-  21: { palette: P.republica, slots: (W) => sideSlots(W, [
-        ['l', 300, 'estrela', 26], ['r', 340, 'estrela', 23],
-        ['l', 640, 'estrela', 28], ['r', 690, 'estrela', 22],
-        ['l', 770, 'estrela', 20],
-      ]) },
+  21: { palette: P.republica, groups: ['estrela'], watermark: { group: 'estrela', size: 195, alpha: 0.1, x: 496, y: 700, rot: 0.3 } },
+
   // 22 Considerações finais
-  22: { palette: P.final, slots: (W) => sideSlots(W, [
-        ['l', 320, 'flor', 20], ['r', 360, 'flor', 18],
-        ['l', 640, 'flor', 19], ['r', 680, 'flor', 17],
-      ]) },
+  22: { palette: P.final, groups: ['flor'], watermark: { group: 'flor', size: 175, alpha: 0.08, x: 490, y: 690, rot: 0.2 } },
 };
 
-/* ------------------------------ aplicação -------------------------------- */
-
-/** tema de uma página (ou null quando a página não tem tema próprio) */
+/** tema de uma página (ou null) */
 function themeFor(page) {
   return THEMES[page] || null;
 }
@@ -163,5 +109,6 @@ module.exports = {
   themeFor,
   drawThemeBackground,
   drawReadingVeil,
-  drawThemeDecor,
+  drawFrame,
+  drawWatermark,
 };

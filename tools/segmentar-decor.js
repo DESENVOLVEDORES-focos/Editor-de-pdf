@@ -32,9 +32,9 @@ const SHEETS = [
   { group: 'fruta', file: '5c752f50-f598-4f02-b8ef-39b5d696f5e5.jpg' },
 ];
 
-const BG_TOL = 34; // distância de cor para considerar "fundo"
-const MIN_AREA_RATIO = 0.0016; // área mínima relativa à folha
-const MAX_PER_GROUP = 40;
+const BG_TOL = 40; // distância de cor para considerar "fundo"
+const MIN_AREA_RATIO = 0.00045; // área mínima relativa à folha
+const MAX_PER_GROUP = 60;
 
 function dist(r1, g1, b1, r2, g2, b2) {
   return Math.abs(r1 - r2) + Math.abs(g1 - g2) + Math.abs(b1 - b2);
@@ -138,7 +138,16 @@ async function run() {
 
     const minArea = w * h * MIN_AREA_RATIO;
     const keep = comps
-      .filter((c) => c.area >= minArea && !c.touchEdge)
+      .filter((c) => {
+        if (c.area < minArea) return false;
+        // encostar na borda só é aceitável em elementos grandes (padrões de canto)
+        if (c.touchEdge) {
+          const w = c.maxX - c.minX;
+          const h = c.maxY - c.minY;
+          return w > w * 0 + 90 && h > 90 && c.area > w * h * 0.22;
+        }
+        return true;
+      })
       .sort((a, b) => b.area - a.area)
       .slice(0, MAX_PER_GROUP);
 

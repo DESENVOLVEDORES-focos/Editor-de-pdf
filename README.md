@@ -20,9 +20,9 @@ ou compartilhar.
 | --- | --- |
 | Formato | PDF 1.7, 22 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
-| Visual | fundo temático por página, véu de leitura sob os textos e recortes reais de letras, estrelas, flores, frutas, carinhas e elementos esportivos nas margens |
+| Visual | fundo temático em degradê por página, moldura fina, marca-d'água translúcida, véu de leitura sob os textos e recortes reais (letras, estrelas, flores, frutas, carinhas, elementos esportivos, X e O, cultura afro) nos cantos e margens |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~64 MB (inclui as fotografias e os recortes decorativos) |
+| Tamanho | ~66 MB (inclui as fotografias e os recortes decorativos) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
 Conferência do PDF: 22 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
@@ -200,6 +200,6 @@ Os elementos decorativos **não são as imagens de referência inteiras**: elas
 são cartelas de recortes. O script `tools/segmentar-decor.js` separa cada
 objeto (letras, estrelas, flores, frutas, carinhas, bolas, luvas, apitos, X e O,
 tambores, mapas) por componentes conexos, recorta com transparência e grava em
-`assets/decor/` — 181 recortes em oito grupos. As páginas recebem os recortes
+`assets/decor/` — 227 recortes em oito grupos. As páginas recebem os recortes
 nas margens, com tamanho, rotação e opacidade controlados para não competir
 com as fotografias nem com o texto.
