@@ -24,6 +24,7 @@ const { loadCidadaniaImages, drawPageCidadania, drawPageCidadania2 } = require('
 const { loadCriancasImages, drawPageCriancas, drawPageCriancas2 } = require('./criancas');
 const { loadAfroImages, drawPageAfro, drawPageAfro2 } = require('./afro');
 const { loadRepublicaImages, drawPageRepublica } = require('./republica');
+const { drawPageFinal } = require('./final');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -49,6 +50,7 @@ const PAGES = [
   { name: 'cultura afro-brasileira', draw: (ctx, w, h) => drawPageAfro(ctx, w, h) },
   { name: 'cultura afro-brasileira — registros', draw: (ctx, w, h) => drawPageAfro2(ctx, w, h) },
   { name: 'proclamação da república', draw: (ctx, w, h) => drawPageRepublica(ctx, w, h) },
+  { name: 'considerações finais', draw: (ctx, w, h) => drawPageFinal(ctx, w, h) },
 ];
 
 function buildPdf(file) {

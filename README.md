@@ -18,13 +18,13 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 19 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 20 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
 | Tamanho | ~61 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 19 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 20 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
 original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 1600 × 1200 e 1600 × 900), sem recorte nem recompressão.
@@ -51,7 +51,7 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 a 19.
+suave, nas páginas 2 a 20.
 
 **As fotografias não levam legenda.** Elas falam por si: o texto de cada atividade
 é somente o título, o subtítulo, a frase de abertura, o parágrafo geral e a frase
@@ -151,6 +151,7 @@ tools/cidadania.js     páginas 13–14 — Cidadania no Dia a Dia (trânsito)
 tools/criancas.js      páginas 15–16 — Dia das Crianças (interclasse)
 tools/afro.js          páginas 17–18 — Cultura Afro-Brasileira
 tools/republica.js     página 19 — Proclamação da República
+tools/final.js         página 20 — Considerações finais (encerramento)
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente
