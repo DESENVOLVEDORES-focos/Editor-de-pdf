@@ -18,13 +18,13 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 16 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 18 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~52 MB (inclui as fotografias) |
+| Tamanho | ~58 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 16 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 18 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
 original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 1600 × 1200 e 1600 × 900), sem recorte nem recompressão.
@@ -50,7 +50,7 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 a 16.
+suave, nas páginas 2 a 18.
 
 **As fotografias não levam legenda.** Elas falam por si: o texto de cada atividade
 é somente o título, o subtítulo, a frase de abertura, o parágrafo geral e a frase
@@ -148,6 +148,7 @@ tools/setembro.js      página 11 — 7 de Setembro (Cobra-Ilhoa)
 tools/primavera.js     página 12 — Primavera e Sustentabilidade
 tools/cidadania.js     páginas 13–14 — Cidadania no Dia a Dia (trânsito)
 tools/criancas.js      páginas 15–16 — Dia das Crianças (interclasse)
+tools/afro.js          páginas 17–18 — Cultura Afro-Brasileira
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente
