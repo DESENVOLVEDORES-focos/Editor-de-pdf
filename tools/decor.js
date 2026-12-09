@@ -49,7 +49,9 @@ async function loadGroup(group) {
   return items;
 }
 
-const GROUPS = ['letra', 'afro', 'estrela', 'futebol', 'velha', 'flor', 'carinha', 'fruta'];
+const GROUPS = [
+  'letra', 'afro', 'estrela', 'futebol', 'velha', 'flor', 'carinha', 'fruta', 'transito',
+];
 
 async function loadDecor() {
   for (const g of GROUPS) await loadGroup(g);
@@ -209,7 +211,7 @@ function drawThemeDecor(ctx, W, H, slots, seed = 1) {
  * afastado do texto.
  * `corner`: 'tl' | 'tr' | 'bl' | 'br'
  */
-function cornerCluster(W, H, corner, group, { inset = 34, base = 30, seed = 0 } = {}) {
+function cornerCluster(W, H, corner, group, { inset = 34, base = 30, seed = 0, order } = {}) {
   const rnd = seeded(seed + 17);
   const left = corner === 'tl' || corner === 'bl';
   const ox = left ? inset : W - inset;
@@ -230,7 +232,7 @@ function cornerCluster(W, H, corner, group, { inset = 34, base = 30, seed = 0 } 
       size,
       rot: (rnd() - 0.5) * 0.9,
       alpha: 0.96 - i * 0.09,
-      pick: Math.floor(rnd() * 14) + i * 4,
+      pick: order && order.length ? order[(i + 1) % order.length] : Math.floor(rnd() * 14) + i * 4,
       jitter: 2,
     });
   }
@@ -242,7 +244,7 @@ function cornerCluster(W, H, corner, group, { inset = 34, base = 30, seed = 0 } 
  * `side`: 'l' | 'r'
  */
 function sideColumn(W, H, side, group, {
-  top = 300, bottom = H - 90, count = 3, minSize = 18, maxSize = 30, seed = 0, alpha = 0.95,
+  top = 300, bottom = H - 90, count = 3, minSize = 18, maxSize = 30, seed = 0, alpha = 0.95, order,
 } = {}) {
   const rnd = seeded(seed + 41);
   const x = side === 'l' ? 20 : W - 20;
@@ -258,9 +260,111 @@ function sideColumn(W, H, side, group, {
       size,
       rot: (rnd() - 0.5) * 0.85,
       alpha,
-      pick: Math.floor(rnd() * 20) + i * 5,
+      pick: order && order.length
+        ? order[i % order.length]
+        : Math.floor(rnd() * 20) + i * 5,
       jitter: 3,
     });
+  }
+  return slots;
+}
+
+
+/**
+ * Converte as áreas livres medidas por `tools/analisar-espaco.js` em slots de
+ * recorte. Cada elemento é centralizado em uma área livre, com tamanho que
+ * respeita o espaço disponível — nada cobre fotografia, texto ou rodapé.
+ */
+function freeSlots(areas, opts = {}) {
+  const {
+    group, count = 4, minSize = 20, maxSize = 36, seed = 0,
+    minGap = 74, order, preferSide, minY = 218, maxY = 792,
+  } = opts;
+
+  if (!areas || !areas.length) return [];
+  const rnd = seeded(seed + 91);
+
+  const candidate = areas
+    // fora do cabeçalho (logo, título da seção, número da página) e do rodapé
+    .filter((a) => a.size >= minSize && a.y >= minY && a.y <= maxY)
+    .map((a) => {
+      let score = a.score;
+      if (preferSide && a.side === preferSide) score *= 1.35;
+      // cantos inferiores são os lugares mais agradáveis para a decoração
+      if (a.y > 620) score *= 1.25;
+      return { ...a, score };
+    })
+    .sort((x, y) => y.score - x.score);
+
+  const chosen = [];
+  for (const a of candidate) {
+    if (chosen.length >= count) break;
+    if (chosen.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < minGap)) continue;
+    chosen.push(a);
+  }
+
+  return chosen.map((a, i) => {
+    const room = Math.min(a.size * 0.94, a.w * 0.96, a.h * 0.96);
+    const size = Math.max(minSize, Math.min(maxSize, room));
+    return {
+      group,
+      x: a.x + (rnd() - 0.5) * Math.min(8, Math.max(0, a.w - size)),
+      y: a.y + (rnd() - 0.5) * Math.min(8, Math.max(0, a.h - size)),
+      size,
+      rot: (rnd() - 0.5) * 0.7,
+      alpha: 0.96 - i * 0.05,
+      pick: order && order.length ? order[i % order.length] : Math.floor(rnd() * 24) + i * 3,
+      jitter: 3,
+    };
+  });
+}
+
+
+/**
+ * Recortes na margem da página: usados quando a atividade ocupa quase toda a
+ * largura e só sobra a moldura lateral. O elemento é alinhado à margem (fora
+ * da coluna de texto e das fotografias), na altura de uma faixa livre medida.
+ */
+function edgeSlots(areas, opts = {}) {
+  const {
+    group, W = 595.28, band = [230, 410], size = [26, 30], order, seed = 0,
+    inset = 24, count = 3, spacing = 58,
+  } = opts;
+  const rnd = seeded(seed + 137);
+  const minSize = size[0];
+
+  // áreas livres que encostam na margem (o elemento fica centrado na margem)
+  const rows = (areas || [])
+    .filter((a) => a.y >= band[0] && a.y <= band[1] && a.size >= Math.min(minSize, 24))
+    .sort((a, b) => a.y - b.y);
+
+  const perSide = (side) => {
+    const out = [];
+    for (const a of rows.filter((r) => r.side === side)) {
+      if (out.length >= count) break;
+      if (out.every((b) => Math.abs(b.y - a.y) >= spacing)) out.push(a);
+    }
+    return out;
+  };
+  const left = perSide('l');
+  const right = perSide('r');
+
+  const slots = [];
+  const build = (a, side, i) => ({
+    group,
+    x: side === 'l' ? inset : W - inset,
+    y: a.y,
+    size: Math.min(size[1], Math.max(size[0], Math.min(a.size * 0.9, size[1]))),
+    rot: (rnd() - 0.5) * 0.5,
+    alpha: 0.95 - i * 0.05,
+    pick: order && order.length ? order[slots.length % order.length] : Math.floor(rnd() * 20),
+    jitter: 2,
+  });
+
+  const max = Math.max(left.length, right.length);
+  for (let i = 0; i < max; i++) {
+    if (left[i]) slots.push(build(left[i], 'l', i));
+    if (right[i]) slots.push(build(right[i], 'r', i));
   }
   return slots;
 }
@@ -274,6 +378,8 @@ module.exports = {
   drawFrame,
   drawWatermark,
   drawThemeDecor,
+  freeSlots,
+  edgeSlots,
   cornerCluster,
   sideColumn,
   seeded,

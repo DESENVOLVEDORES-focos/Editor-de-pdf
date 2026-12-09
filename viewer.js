@@ -13,7 +13,7 @@
 
   /* ------------------------------- constantes ---------------------------- */
 
-  const PDF_URL = 'assets/portfolio-capa.pdf?v=24';
+  const PDF_URL = 'assets/portfolio-capa.pdf?v=25';
   const INFO_URL = 'api/pdf-info';
 
   const MIN_ZOOM = 0.25;

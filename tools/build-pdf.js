@@ -34,7 +34,8 @@ const {
   drawFrame,
   drawWatermark,
 } = require('./temas');
-const { loadDecor, drawThemeDecor, cornerCluster, sideColumn } = require('./decor');
+const { loadDecor, drawThemeDecor, freeSlots, edgeSlots } = require('./decor');
+const AREAS = require('./decor-slots.json');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -113,27 +114,30 @@ function buildPdf(file) {
         if (theme.frame !== false) drawFrame(ctx, W, H, '#1E4B3E');
 
         // recorte translúcido ao fundo, criando profundidade
-        if (theme.watermark) {
+        if (theme.watermark && !process.env.DECOR_OFF) {
           const wm = theme.watermark;
           drawWatermark(ctx, wm.x, wm.y, wm.group, wm.size, wm.alpha, wm.rot, index);
         }
 
-        // arranjos de canto + colunas laterais
-        if (theme.groups && theme.groups.length) {
-          const g0 = theme.groups[0];
-          const g1 = theme.groups[1] || theme.groups[0];
+        // recortes do próprio tema, acomodados nas áreas livres medidas
+        const dec = process.env.DECOR_OFF ? null : theme.decor;
+        if (dec) {
           const seed = index * 53 + 7;
-
-          // arranjos de canto entram pela borda; colunas ficam entre o texto
-          // e o rodapé, longe das fotografias (que ocupam o miolo)
-          const slots = [
-            // só nos cantos de baixo: o topo já tem os motivos desenhados
-            // por cada atividade e o cabeçalho do portfólio
-            ...cornerCluster(W, H, 'bl', g1, { base: 24, inset: 30, seed }),
-            ...cornerCluster(W, H, 'br', g0, { base: 22, inset: 32, seed: seed + 3 }),
-            ...sideColumn(W, H, 'l', g1, { top: 350, bottom: H - 150, count: 2, minSize: 16, maxSize: 24, seed }),
-            ...sideColumn(W, H, 'r', g0, { top: 370, bottom: H - 140, count: 2, minSize: 16, maxSize: 25, seed: seed + 5 }),
-          ];
+          const areas = AREAS[index + 1] || [];
+          const slots = dec.edge
+            ? edgeSlots(areas, {
+                group: dec.group, W, band: dec.band, size: dec.size,
+                order: dec.order, seed, inset: 30, count: dec.count || 3,
+              })
+            : freeSlots(areas, {
+            group: dec.group,
+            count: dec.count,
+            minSize: dec.size[0],
+            maxSize: dec.size[1],
+            seed,
+            order: dec.order,
+                minGap: dec.gap || 74,
+              });
           drawThemeDecor(ctx, W, H, slots, seed * 3 + 1);
         }
       }

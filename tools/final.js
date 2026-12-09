@@ -113,8 +113,7 @@ function drawPageFinal(ctx, W, H) {
     hexToRgba(C.terraSoft, 0.9), hexToRgba(C.sun, 0.95));
   drawBranch(ctx, cx + 68, 194, 1.25, Math.PI - 0.06, hexToRgba(C.forest, 0.42), hexToRgba(C.sage, 1),
     hexToRgba(C.terraSoft, 0.9), hexToRgba(C.sun, 0.95));
-  drawSparkle(ctx, cx - 148, 160, 0.44, hexToRgba(C.sun, 0.75));
-  drawSparkle(ctx, cx + 148, 160, 0.38, hexToRgba(C.terra, 0.5));
+  // só florzinhas nesta página — as estrelinhas foram retiradas
 
   // kicker
   ctx.save();
@@ -209,8 +208,6 @@ function drawPageFinal(ctx, W, H) {
   drawBranch(ctx, cx + 96, sigY + 20, 0.78, Math.PI + 0.12, hexToRgba(C.forest, 0.3), hexToRgba(C.sage, 0.9),
     hexToRgba(C.terraSoft, 0.7), hexToRgba(C.sun, 0.7));
 
-  drawSparkle(ctx, cx - 186, sigY + 6, 0.36, hexToRgba(C.sun, 0.6));
-  drawSparkle(ctx, cx + 186, sigY + 6, 0.32, hexToRgba(C.terra, 0.4));
 
   // folhagens discretas nas margens, lembrando crescimento
   drawLeaf(ctx, pad - 16, 300, 0.95, 0.5, hexToRgba(C.forest, 0.16));

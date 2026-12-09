@@ -23,7 +23,8 @@ const OUT = path.join(__dirname, '..', 'assets', 'decor');
 /** folhas de referência: nome do grupo e arquivo */
 const SHEETS = [
   { group: 'letra', file: 'image-37.png' },
-  { group: 'afro', file: '40e8a14b-5f17-4b43-a98b-00599f5a3e87.jpg' },
+  { group: 'afro', file: '6bda41c7-dfde-4255-bcee-32eb4a486e1a.jpg' },
+  { group: 'transito', file: '37d1dd0c-15a0-47d6-8b85-db022611b9b2.jpg' },
   { group: 'estrela', file: 'b72d2ef8-7105-4961-969b-c961b5325c8b.jpg' },
   { group: 'futebol', file: '8f9c1f3f-671a-4934-8600-e5e6a0a23706.jpg' },
   { group: 'velha', file: 'fb893a09-30f4-49cc-9249-fefd2a1f82df.jpg' },

@@ -202,8 +202,7 @@ function drawFolcloreOpening(ctx, W, pad, page, pageNumber) {
 
   drawFlame(ctx, pad + 22, 104, 1.15, hexToRgba(C.sun, 0.55), hexToRgba(C.terra, 0.45));
   drawBoitataMotif(ctx, W - pad - 40, 106, 1.05, hexToRgba(C.forest, 0.5), hexToRgba(C.terra, 0.55));
-  drawSparkle(ctx, pad + 60, 148, 0.42, hexToRgba(C.sun, 0.85));
-  drawSparkle(ctx, W - pad - 54, 148, 0.36, hexToRgba(C.terra, 0.55));
+  // sem estrelinhas: nada que não pertença ao universo do folclore
 
   const afterTitle = drawTitleBlock(ctx, W, pad, {
     kicker: page.kicker,
@@ -307,8 +306,7 @@ function drawPageFolclore2(ctx, W, H) {
   // decoração discreta de folclore, só nas margens
   drawFlame(ctx, pad + 20, 104, 1.0, hexToRgba(C.sun, 0.45), hexToRgba(C.terra, 0.38));
   drawBoitataMotif(ctx, W - pad - 40, 104, 0.95, hexToRgba(C.forest, 0.42), hexToRgba(C.terra, 0.45));
-  drawSparkle(ctx, pad + 56, 146, 0.36, hexToRgba(C.sun, 0.7));
-  drawSparkle(ctx, W - pad - 50, 144, 0.3, hexToRgba(C.terra, 0.45));
+  // sem estrelinhas nesta página (mesma regra da abertura do folclore)
 
   // identificação curta, em itálico, entre dois fios finos
   const titleY = 116;

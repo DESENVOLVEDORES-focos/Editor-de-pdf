@@ -2,15 +2,12 @@
 /**
  * Identidade visual de cada página do portfólio (22 páginas).
  *
- * Cada página recebe:
- *   • paleta própria (degradê + manchas de cor) escolhida pelo assunto;
- *   • véu de leitura sobre a faixa do título/texto;
- *   • moldura fina;
- *   • um recorte grande e translúcido ao fundo (profundidade);
- *   • arranjos de canto e colunas laterais com recortes reais do tema.
+ * REGRA DE OURO: cada página só recebe recortes que tenham a ver com a
+ * atividade registrada nela. Quando não existe recorte adequado, a página
+ * fica sem enfeites — o fundo suave e a moldura continuam dando cor.
  *
- * Os grupos de recortes vêm de assets/decor (letras, estrelas, flores, frutas,
- * carinhas, futebol, jogo da velha, cultura afro).
+ * Os grupos vêm de assets/decor (letras, estrelas, flores, frutas, carinhas,
+ * futebol, jogo da velha, cultura afro, placas de trânsito).
  */
 const {
   drawThemeBackground,
@@ -40,62 +37,114 @@ const P = {
   final: { from: '#FDF4ED', to: '#F4E5D6', bloomA: '#E7B69B', bloomB: '#CBDCC9', bloomC: '#EFB64B' },
 };
 
-/* --------------------- decoração de cada página -------------------------- */
-
 /**
- * Cada entrada define a paleta, o véu, o recorte de fundo (watermark) e os
- * grupos usados. As posições concretas são calculadas pelo build, com
- * `buildDecor`, para manter o mesmo padrão de composição em todas as páginas.
+ * Decoração por página.
+ *
+ * `decor: null`  → página sem nenhum recorte (pedido explícito da usuária).
+ * `decor: {...}` → grupos, quantos por lado, faixa de tamanho e cantos.
+ * O `watermark` só existe quando o grupo tem relação com a atividade.
  */
 const THEMES = {
-  1: { palette: P.capa, frame: false, watermark: null },
+  1: { palette: P.capa, frame: false },
 
-  // 2-3 identificação e apresentação
-  2: { palette: P.papel, groups: ['letra', 'flor'], watermark: { group: 'letra', size: 210, alpha: 0.055, x: 486, y: 700, rot: -0.2 } },
-  3: { palette: P.papel, groups: ['letra', 'flor'], watermark: { group: 'flor', size: 200, alpha: 0.07, x: 108, y: 700, rot: 0.25 } },
+  // 2 Identificação e 3 Apresentação — preservadas, sem enfeites
+  2: { palette: P.papel, decor: null },
+  3: { palette: P.papel, decor: null },
 
-  // 4-5 Árvore da Amizade
-  4: { palette: P.amizade, groups: ['flor'], watermark: { group: 'flor', size: 180, alpha: 0.08, x: 500, y: 700, rot: 0.2 } },
-  5: { palette: P.amizade, groups: ['flor'], watermark: { group: 'flor', size: 180, alpha: 0.08, x: 96, y: 700, rot: -0.3 } },
+  // 4-5 Árvore da Amizade — sem florzinhas (não combinavam com a atividade)
+  4: { palette: P.amizade, decor: null },
+  5: { palette: P.amizade, decor: null },
 
-  // 6-7 Cuidando de Mim (alimentação / emoções)
-  6: { palette: P.corpo, groups: ['fruta'], watermark: { group: 'fruta', size: 170, alpha: 0.09, x: 500, y: 706, rot: 0.15 } },
-  7: { palette: P.emocao, groups: ['carinha'], watermark: { group: 'carinha', size: 175, alpha: 0.09, x: 96, y: 700, rot: -0.15 } },
+  // 6 Cuidando de Mim — frutas (alimentação saudável)
+  6: {
+    palette: P.corpo,
+    decor: { group: 'fruta', count: 5, size: [30, 40] },
+    watermark: { group: 'fruta', size: 175, alpha: 0.09, x: 500, y: 706, rot: 0.15 },
+  },
 
-  // 8-9 Semana do Brincar (jogo da velha / bingo do alfabeto)
-  8: { palette: P.velha, groups: ['velha'], watermark: { group: 'velha', size: 170, alpha: 0.08, x: 500, y: 700, rot: 0.2 } },
-  9: { palette: P.alfabeto, groups: ['letra'], watermark: { group: 'letra', size: 205, alpha: 0.07, x: 100, y: 700, rot: -0.2 } },
+  // 7 Cuidar do que sentimos — carinhas das emoções
+  7: {
+    palette: P.emocao,
+    decor: { group: 'carinha', count: 5, size: [30, 40] },
+    watermark: { group: 'carinha', size: 180, alpha: 0.09, x: 96, y: 700, rot: -0.15 },
+  },
 
-  // 10-11 Folclore (Boitatá)
-  10: { palette: P.folclore, groups: ['estrela'], watermark: { group: 'estrela', size: 180, alpha: 0.08, x: 500, y: 700, rot: 0.3 } },
-  11: { palette: P.folclore, groups: ['estrela'], watermark: { group: 'estrela', size: 180, alpha: 0.08, x: 96, y: 700, rot: -0.25 } },
+  // 8 Jogo da Velha — X e O (composição aprovada, mantida)
+  8: {
+    palette: P.velha,
+    decor: { group: 'velha', count: 5, size: [26, 34] },
+    watermark: { group: 'velha', size: 170, alpha: 0.08, x: 500, y: 700, rot: 0.2 },
+  },
 
-  // 12 Pião Folclórico
-  12: { palette: P.piao, groups: ['estrela', 'flor'], watermark: { group: 'estrela', size: 185, alpha: 0.08, x: 492, y: 694, rot: 0.2 } },
+  // 9 Bingo do Alfabeto — letras (com algumas a mais)
+  9: {
+    palette: P.alfabeto,
+    decor: { group: 'letra', count: 6, size: [26, 38], gap: 62 },
+    watermark: { group: 'letra', size: 205, alpha: 0.07, x: 100, y: 700, rot: -0.2 },
+  },
 
-  // 13 7 de Setembro (Cobra-Ilhoa)
-  13: { palette: P.setembro, groups: ['flor'], watermark: { group: 'flor', size: 185, alpha: 0.08, x: 96, y: 700, rot: 0.2 } },
+  // 10-11 Folclore — sem enfeites: nenhum recorte disponível corresponde ao Boitatá
+  10: { palette: P.folclore, decor: null },
+  11: { palette: P.folclore, decor: null },
 
-  // 14 Primavera e Sustentabilidade
-  14: { palette: P.primavera, groups: ['flor'], watermark: { group: 'flor', size: 205, alpha: 0.09, x: 496, y: 700, rot: -0.2 } },
+  // 12 Pião folclórico — sem enfeites alheios ao brinquedo
+  12: { palette: P.piao, decor: null },
 
-  // 15-16 Cidadania no Dia a Dia
-  15: { palette: P.cidadania, groups: ['velha', 'letra'], watermark: { group: 'velha', size: 175, alpha: 0.07, x: 494, y: 700, rot: 0.25 } },
-  16: { palette: P.cidadania, groups: ['velha', 'letra'], watermark: { group: 'letra', size: 195, alpha: 0.07, x: 100, y: 700, rot: -0.2 } },
+  // 13 Cobra-Ilhoa (fauna em extinção) — sem flores
+  13: { palette: P.setembro, decor: null },
 
-  // 17-18 Dia das Crianças
-  17: { palette: P.criancas, groups: ['futebol'], watermark: { group: 'futebol', size: 165, alpha: 0.08, x: 498, y: 704, rot: 0.2 } },
-  18: { palette: P.criancas, groups: ['futebol'], watermark: { group: 'futebol', size: 170, alpha: 0.08, x: 96, y: 700, rot: -0.25 } },
+  // 14 Primavera — flores em maior quantidade
+  14: {
+    palette: P.primavera,
+    decor: { group: 'flor', count: 7, size: [30, 46], gap: 58 },
+    watermark: { group: 'flor', size: 205, alpha: 0.09, x: 496, y: 700, rot: -0.2 },
+  },
 
-  // 19-20 Cultura Afro-Brasileira
-  19: { palette: P.afro, groups: ['afro'], watermark: { group: 'afro', size: 190, alpha: 0.1, x: 496, y: 700, rot: 0.1 } },
-  20: { palette: P.afro, groups: ['afro'], watermark: { group: 'afro', size: 185, alpha: 0.1, x: 100, y: 698, rot: -0.12 } },
+  // 15-16 Cidadania no dia a dia — placas de trânsito
+  15: {
+    palette: P.cidadania,
+    decor: { group: 'transito', edge: true, band: [216, 404], size: [28, 32], count: 3, order: [2, 0, 10, 4, 12, 6] },
+  },
+  16: {
+    palette: P.cidadania,
+    decor: { group: 'transito', edge: true, band: [220, 420], size: [28, 32], count: 3, order: [12, 3, 0, 9, 6, 1] },
+  },
 
-  // 21 Proclamação da República
-  21: { palette: P.republica, groups: ['estrela'], watermark: { group: 'estrela', size: 195, alpha: 0.1, x: 496, y: 700, rot: 0.3 } },
+  // 17-18 Dia das Crianças — futebol, um pouco maiores
+  17: {
+    palette: P.criancas,
+    decor: { group: 'futebol', count: 3, size: [34, 42], gap: 70, minY: 240 },
+    watermark: { group: 'futebol', size: 175, alpha: 0.08, x: 498, y: 704, rot: 0.2 },
+  },
+  18: {
+    palette: P.criancas,
+    decor: { group: 'futebol', count: 3, size: [34, 42], gap: 70, minY: 240 },
+    watermark: { group: 'futebol', size: 175, alpha: 0.08, x: 96, y: 700, rot: -0.25 },
+  },
 
-  // 22 Considerações finais
-  22: { palette: P.final, groups: ['flor'], watermark: { group: 'flor', size: 175, alpha: 0.08, x: 490, y: 690, rot: 0.2 } },
+  // 19-20 Cultura Afro-Brasileira — recortes novos (culinária, tambores, indumentária)
+  19: {
+    palette: P.afro,
+    decor: { group: 'afro', edge: true, band: [240, 430], size: [30, 36], count: 2, order: [17, 18, 16, 15, 12, 10] },
+  },
+  20: {
+    palette: P.afro,
+    decor: { group: 'afro', edge: true, band: [230, 430], size: [30, 36], count: 2, order: [18, 15, 17, 14, 12, 10] },
+  },
+
+  // 21 Proclamação da República — estrelas verde/amarelo/azul (aprovado)
+  21: {
+    palette: P.republica,
+    decor: { group: 'estrela', count: 5, size: [26, 36] },
+    watermark: { group: 'estrela', size: 195, alpha: 0.1, x: 496, y: 700, rot: 0.3 },
+  },
+
+  // 22 Considerações finais — só flores, sem estrelas
+  22: {
+    palette: P.final,
+    decor: { group: 'flor', count: 5, size: [26, 36] },
+    watermark: { group: 'flor', size: 175, alpha: 0.08, x: 490, y: 690, rot: 0.2 },
+  },
 };
 
 /** tema de uma página (ou null) */
