@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 18 páginas A4, ~58 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 19 páginas A4, ~61 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 
@@ -28,6 +28,7 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 16 | Dia das Crianças — registros da semana |
 | 17 | Cultura Afro-Brasileira — sabores, tradições e identidade |
 | 18 | Cultura Afro-Brasileira — registros do trabalho coletivo |
+| 19 | Proclamação da República — bandeiras em mosaico e barquinhos de origami |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no
 tamanho original e as fontes embutidas — pronto para abrir, imprimir e compartilhar.
