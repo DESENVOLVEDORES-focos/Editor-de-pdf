@@ -31,7 +31,8 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 ## Páginas
 
-1. **Capa** — PORTFÓLIO · TURMA 2 DO INTEGRAL · professora Maria José Amaral Ferreira.
+1. **Capa** — PORTFÓLIO · TURMA 2 DO INTEGRAL · professora Maria José Amaral Ferreira,
+   com a foto dela no selo circular do cartão.
 2. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
    original completo e as primeiras fotografias (o painel em destaque).
 3. **Laços que a turma construiu** — continuidade fotográfica (grade de 4), legendas

@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { PdfContext, PDFDocument, FONT_DATA } = require('./pdf-context');
-const { drawCover, CONTENT } = require('./cover');
+const { drawCover, loadCoverImages, CONTENT } = require('./cover');
 const { loadPageImages, drawPage2, drawPage3 } = require('./atividade');
 const { loadPage4Images, drawPage4, drawPage5 } = require('./cuidando');
 const { loadBrincarImages, drawPage6, drawPage7 } = require('./brincar');
@@ -93,6 +93,7 @@ function buildPdf(file) {
 
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  await loadCoverImages();
   await loadPageImages();
   await loadPage4Images();
   await loadBrincarImages();

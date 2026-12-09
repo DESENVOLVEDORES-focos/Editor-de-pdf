@@ -7,7 +7,11 @@
  * contexto 2D de PDF do `pdfkit`). Assim o PDF final tem textos e formas
  * vetoriais, com fontes embutidas — nada de imagem chapada.
  */
+const fs = require('fs');
+const path = require('path');
 const { FONT_DATA } = require('./pdf-context');
+const os = require('os');
+const { loadImage, createCanvas } = require('./canvas-lib');
 
 const FONT_FILES = FONT_DATA.files;
 const FONT_FAMILIES = FONT_DATA.pdfNames;
@@ -33,6 +37,7 @@ const CONTENT = {
   turma: 'TURMA 2 DO INTEGRAL',
   teacherLabel: 'PROFESSORA',
   teacher: 'Maria José Amaral Ferreira',
+  teacherPhoto: '00-professora.jpg',
   quote: [
     'Cada página deste portfólio guarda uma descoberta:',
     'aprender é olhar o mundo com curiosidade e devolvê-lo com criatividade.',
@@ -40,6 +45,52 @@ const CONTENT = {
   footerLeft: 'Turma 2 do Integral · ano letivo 2026',
   footerRight: 'Feito com carinho pela turma',
 };
+
+/* ------------------------------------------------------------------ */
+/* foto da professora (selo circular da capa)                          */
+/* ------------------------------------------------------------------ */
+
+const FOTO_DIR = path.join(__dirname, '..', 'assets', 'fotos');
+let teacherPhoto = null;
+
+/**
+ * O contexto de PDF não recorta por caminho (clip é no-op), então o selo
+ * circular é preparado como imagem PNG com transparência: a foto é recortada
+ * em círculo no canvas e só então embutida no PDF. Nada de esticar a foto —
+ * o recorte é central e proporcional.
+ */
+async function loadCoverImages() {
+  if (teacherPhoto) return;
+
+  const file = path.join(FOTO_DIR, CONTENT.teacherPhoto);
+  const original = await loadImage(file);
+
+  const size = 512; // resolução generosa para impressão, sem inflar o PDF
+  const canvas = createCanvas(size, size);
+  const c = canvas.getContext('2d');
+
+  // quadrado central da foto, sem distorção
+  const side = Math.min(original.width, original.height);
+  const sx = (original.width - side) / 2;
+  const sy = (original.height - side) / 2;
+
+  c.clearRect(0, 0, size, size);
+  c.drawImage(original, sx, sy, side, side, 0, 0, size, size);
+
+  // máscara circular
+  c.globalCompositeOperation = 'destination-in';
+  c.beginPath();
+  c.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+  c.fillStyle = '#000';
+  c.fill();
+  c.globalCompositeOperation = 'source-over';
+
+  const out = path.join(os.tmpdir(), 'portfolio-professora-circulo.png');
+  fs.writeFileSync(out, canvas.toBuffer('image/png'));
+
+  const image = await loadImage(out);
+  teacherPhoto = { image, width: image.width, height: image.height };
+}
 
 /* ------------------------------------------------------------------ */
 /* utilitários de desenho                                              */
@@ -543,21 +594,34 @@ function drawTeacherCard(ctx, cx, y, w) {
   ctx.stroke();
   ctx.restore();
 
-  // selo com iniciais
+  // selo com a foto da professora (imagem já recortada em círculo)
   const badgeR = 21;
   const bx = x + 22 + badgeR;
   const by = y + h / 2;
+
   ctx.save();
-  ctx.beginPath();
-  ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
-  ctx.fillStyle = hexToRgba(C.terraSoft, 0.75);
-  ctx.fill();
-  ctx.strokeStyle = hexToRgba(C.terra, 0.45);
-  ctx.lineWidth = 0.8;
-  ctx.stroke();
-  ctx.fillStyle = C.forest;
-  ctx.font = '8.4px J7';
-  drawTracked(ctx, 'MJ', bx, by + 2.6, 1.1, 'center');
+  if (teacherPhoto) {
+    const size = badgeR * 2;
+    ctx.drawImage(teacherPhoto.image, bx - badgeR, by - badgeR, size, size);
+
+    // argola discreta por cima da foto
+    ctx.beginPath();
+    ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+    ctx.strokeStyle = hexToRgba(C.terra, 0.5);
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(C.terraSoft, 0.75);
+    ctx.fill();
+    ctx.strokeStyle = hexToRgba(C.terra, 0.45);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.fillStyle = C.forest;
+    ctx.font = '8.4px J7';
+    drawTracked(ctx, 'MJ', bx, by + 2.6, 1.1, 'center');
+  }
   ctx.restore();
 
   const tx = bx + badgeR + 16;
@@ -646,4 +710,4 @@ function drawCover(ctx, W, H) {
   return quoteBottom;
 }
 
-module.exports = { drawCover, CONTENT, COLORS: C, FONT_FILES, FONT_FAMILIES };
+module.exports = { drawCover, loadCoverImages, CONTENT, COLORS: C, FONT_FILES, FONT_FAMILIES };
