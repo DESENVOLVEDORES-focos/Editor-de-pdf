@@ -58,28 +58,32 @@ const THEMES = {
   // 6 Cuidando de Mim — frutas (alimentação saudável)
   6: {
     palette: P.corpo,
-    decor: { group: 'fruta', count: 5, size: [30, 40] },
+    // frutas: moldura nas laterais, tamanhos e posições variados
+    decor: { group: 'fruta', edge: true, size: [32, 42], slotsY: [0.19, 0.35, 0.52, 0.69, 0.82], count: 7, perSide: 4, maxTop: 210, minY: 135, order: [0, 6, 16, 10, 21, 24] },
     watermark: { group: 'fruta', size: 175, alpha: 0.09, x: 500, y: 706, rot: 0.15 },
   },
 
   // 7 Cuidar do que sentimos — carinhas das emoções
   7: {
     palette: P.emocao,
-    decor: { group: 'carinha', count: 5, size: [30, 40] },
+    // carinhas: alegria, amor, surpresa, tranquilidade, confusão, tristeza, raiva
+    decor: { group: 'carinha', edge: true, size: [30, 38], slotsY: [0.19, 0.34, 0.49, 0.64, 0.79], count: 7, perSide: 4, maxTop: 210, minY: 135, order: [0, 14, 6, 15, 17, 8, 7] },
     watermark: { group: 'carinha', size: 180, alpha: 0.09, x: 96, y: 700, rot: -0.15 },
   },
 
   // 8 Jogo da Velha — X e O (composição aprovada, mantida)
   8: {
     palette: P.velha,
-    decor: { group: 'velha', count: 5, size: [26, 34] },
+    // X e O alternados, somente nas margens
+    decor: { group: 'velha', edge: true, size: [30, 36], slotsY: [0.24, 0.4, 0.56, 0.72, 0.84], count: 6, perSide: 3, maxTop: 260, minY: 150, order: [12, 3, 13, 4, 14, 5] },
     watermark: { group: 'velha', size: 170, alpha: 0.08, x: 500, y: 700, rot: 0.2 },
   },
 
   // 9 Bingo do Alfabeto — letras (com algumas a mais)
   9: {
     palette: P.alfabeto,
-    decor: { group: 'letra', count: 6, size: [26, 38], gap: 62 },
+    // letras diferentes (A a H), formando uma moldura educativa
+    decor: { group: 'letra', edge: true, size: [30, 38], slotsY: [0.16, 0.3, 0.44, 0.58, 0.72, 0.85], count: 8, perSide: 4, maxTop: 210, minY: 118, order: [44, 14, 6, 0, 20, 11, 1, 24] },
     watermark: { group: 'letra', size: 205, alpha: 0.07, x: 100, y: 700, rot: -0.2 },
   },
 
@@ -113,12 +117,20 @@ const THEMES = {
   // 17-18 Dia das Crianças — futebol, um pouco maiores
   17: {
     palette: P.criancas,
-    decor: { group: 'futebol', count: 3, size: [34, 42], gap: 70, minY: 240 },
+    decor: {
+      group: 'futebol', edge: true, size: [34, 44], count: 5,
+      slotsY: [0.25, 0.4, 0.55, 0.7, 0.85], perSide: 3, maxTop: 260, minY: 150,
+      order: [0, 5, 11, 3, 17],
+    },
     watermark: { group: 'futebol', size: 175, alpha: 0.08, x: 498, y: 704, rot: 0.2 },
   },
   18: {
     palette: P.criancas,
-    decor: { group: 'futebol', count: 3, size: [34, 42], gap: 70, minY: 240 },
+    decor: {
+      group: 'futebol', edge: true, size: [34, 44], count: 5,
+      slotsY: [0.25, 0.4, 0.55, 0.7, 0.85], perSide: 3, maxTop: 260, minY: 150,
+      order: [7, 2, 13, 9, 20],
+    },
     watermark: { group: 'futebol', size: 175, alpha: 0.08, x: 96, y: 700, rot: -0.25 },
   },
 

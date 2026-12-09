@@ -22,7 +22,7 @@ ou compartilhar.
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Visual | fundo temático em degradê por página, moldura fina, marca-d'água translúcida, véu de leitura sob os textos e recortes reais (letras, estrelas, flores, frutas, carinhas, elementos esportivos, X e O, cultura afro) nos cantos e margens |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~64 MB (inclui as fotografias e os recortes decorativos) |
+| Tamanho | ~65 MB (inclui as fotografias e os recortes decorativos) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
 Conferência do PDF: 22 páginas, 0 anotações/links, 6 fontes embutidas, nenhum

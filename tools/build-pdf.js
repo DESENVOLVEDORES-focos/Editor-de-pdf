@@ -34,8 +34,9 @@ const {
   drawFrame,
   drawWatermark,
 } = require('./temas');
-const { loadDecor, drawThemeDecor, freeSlots, edgeSlots } = require('./decor');
+const { loadDecor, drawThemeDecor, freeSlots, edgeSlots, edgeSlotsBand } = require('./decor');
 const AREAS = require('./decor-slots.json');
+const STRIPS = (() => { try { return require('./decor-strips.json'); } catch { return {}; } })();
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -124,10 +125,18 @@ function buildPdf(file) {
         if (dec) {
           const seed = index * 53 + 7;
           const areas = AREAS[index + 1] || [];
-          const slots = dec.edge
-            ? edgeSlots(areas, {
+          const useBand = dec.mode === 'band' || Array.isArray(dec.band);
+          const slots = useBand
+            ? edgeSlotsBand(areas, {
                 group: dec.group, W, band: dec.band, size: dec.size,
                 order: dec.order, seed, inset: 30, count: dec.count || 3,
+              })
+            : dec.edge
+            ? edgeSlots(areas, {
+                group: dec.group, W, H, size: dec.size, slotsY: dec.slotsY,
+                perSide: dec.perSide, order: dec.order, seed, inset: 34,
+                strips: STRIPS[index + 1], maxTop: dec.maxTop, minY: dec.minY,
+                maxY: dec.maxY, edgeAreas: areas, count: dec.count,
               })
             : freeSlots(areas, {
             group: dec.group,

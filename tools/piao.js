@@ -167,11 +167,8 @@ function drawPage8(ctx, W, H) {
   drawPageBackground(ctx, W, H);
   drawPageHeader(ctx, W, pad, 'Portfólio Escolar · Confecção do Pião Folclórico', 12);
 
-  // detalhes folclóricos nas margens
-  drawTopsMotif(ctx, pad + 24, 104, hexToRgba(C.terra, 0.5), hexToRgba(C.sun, 0.75));
-  drawSpinSwirl(ctx, W - pad - 26, 104, 0.95, hexToRgba(C.forest, 0.22));
-  drawSparkle(ctx, pad + 60, 150, 0.42, hexToRgba(C.sun, 0.85));
-  drawSparkle(ctx, W - pad - 56, 152, 0.38, hexToRgba(C.terra, 0.6));
+  // Nada de piões minúsculos ou brilhos desenhados aqui: em tamanho pequeno o
+  // traço escuro virava uma mancha preta sobre o título. A página fica limpa.
 
   const afterTitle = drawTitleBlock(ctx, W, pad, {
     kicker: PAGE8.kicker,

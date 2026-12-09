@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 22 páginas A4, ~64 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 22 páginas A4, ~65 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 

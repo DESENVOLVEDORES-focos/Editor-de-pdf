@@ -325,7 +325,113 @@ function freeSlots(areas, opts = {}) {
  * largura e só sobra a moldura lateral. O elemento é alinhado à margem (fora
  * da coluna de texto e das fotografias), na altura de uma faixa livre medida.
  */
+/**
+ * Monta uma moldura de recortes nas laterais da página.
+ *
+ * Recebe as faixas livres medidas em `decor-strips.json` (trechos da margem em
+ * que não há foto, texto nem moldura) e distribui os recortes ao longo delas,
+ * de cima para baixo, alternando as laterais. Cada recorte fica inteiro dentro
+ * de um espaço vazio real: a composição contorna o conteúdo em vez de cobri-lo.
+ */
 function edgeSlots(areas, opts = {}) {
+  const {
+    group, W = 595.28, H = 841.89, size = [30, 38], order, seed = 0,
+    strips, inset = 34, count = 6, minY = 195, maxY = 795, gap = 30,
+    rot = 0.14, minArea = 26,
+  } = opts;
+  const rnd = seeded(seed + 137);
+
+  // faixas livres de cada margem, dentro da área útil da página
+  const bands = { l: [], r: [] };
+  const push = (side, a, b) => {
+    const top = Math.max(a, minY);
+    const bot = Math.min(b, maxY);
+    if (bot - top >= Math.min(size[0], minArea)) bands[side].push([top, bot]);
+  };
+  for (const [a, b] of (strips && strips.left) || []) push('l', a, b);
+  for (const [a, b] of (strips && strips.right) || []) push('r', a, b);
+
+  // áreas livres que encostam na margem entram como faixas curtas
+  for (const a of areas || []) {
+    if (a.size < minArea) continue;
+    const side = a.x < W / 2 ? 'l' : 'r';
+    push(side, a.y - a.size / 2, a.y + a.size / 2);
+  }
+  for (const side of ['l', 'r']) {
+    bands[side].sort((p, q) => p[0] - q[0]);
+    // junta faixas que se sobrepõem
+    const merged = [];
+    for (const b of bands[side]) {
+      const last = merged[merged.length - 1];
+      if (last && b[0] <= last[1] + 4) last[1] = Math.max(last[1], b[1]);
+      else merged.push([b[0], b[1]]);
+    }
+    bands[side] = merged;
+  }
+  if (!bands.l.length && !bands.r.length) return [];
+
+  // metas verticais espalhadas de ponta a ponta da margem: assim os recortes
+  // formam uma moldura, e não um aglomerado no alto da página
+  const allBands = [...bands.l, ...bands.r];
+  const yTop = Math.min(...allBands.map((b) => b[0]));
+  const yBot = Math.max(...allBands.map((b) => b[1]));
+  const n = Math.max(1, Math.min(count, 8));
+  const targets = [];
+  for (let i = 0; i < n; i++) {
+    targets.push(yTop + ((yBot - yTop) * (i + 0.5)) / n);
+  }
+
+  const slots = [];
+  const used = { l: [], r: [] };
+  const fits = (side, y, s) => used[side].every((u) => Math.abs(u - y) >= s + 16);
+
+  const placeAt = (side, target) => {
+    const s = size[0] + rnd() * (size[1] - size[0]);
+    const opts2 = bands[side]
+      .map(([top, bot]) => {
+        if (bot - top < s) return null;
+        const y = Math.min(Math.max(target, top + s / 2 + 2), bot - s / 2 - 2);
+        return { y, dist: Math.abs(y - target) };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.dist - b.dist);
+    for (const o of opts2) {
+      if (fits(side, o.y, s)) {
+        used[side].push(o.y);
+        return { y: o.y, s };
+      }
+    }
+    return null;
+  };
+
+  let side = 'l';
+  for (const target of targets) {
+    const first = side;
+    for (const cand of [first, first === 'l' ? 'r' : 'l']) {
+      const hit = placeAt(cand, target);
+      if (hit) {
+        slots.push({
+          group,
+          x: cand === 'l' ? inset : W - inset,
+          y: hit.y,
+          size: hit.s,
+          rot: (rnd() - 0.5) * 2 * rot,
+          alpha: 0.98 - rnd() * 0.06,
+          pick: order && order.length
+            ? order[slots.length % order.length]
+            : Math.floor(rnd() * 24),
+        });
+        side = cand === 'l' ? 'r' : 'l';
+        break;
+      }
+    }
+  }
+
+  // ordena de cima para baixo para que a alternância de motivos seja estável
+  return slots.sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+function edgeSlotsBand(areas, opts = {}) {
   const {
     group, W = 595.28, band = [230, 410], size = [26, 30], order, seed = 0,
     inset = 24, count = 3, spacing = 58,
@@ -370,6 +476,7 @@ function edgeSlots(areas, opts = {}) {
 }
 
 module.exports = {
+  edgeSlotsBand,
   loadDecor,
   loadGroup,
   listGroup,
