@@ -381,7 +381,22 @@ function drawTree(ctx, x, y, s, color, leafColor) {
  * Fundo creme com manchas suaves, textura de pontos e pontos de canto
  * — o mesmo clima da capa, em versão mais discreta para páginas com fotos.
  */
+/**
+ * Quando definido, o fundo padrão dá lugar a um fundo temático desenhado por
+ * `tools/decor.js`. O gancho é usado pelo build para aplicar o tema de cada
+ * página sem alterar o código de desenho das atividades.
+ */
+let backgroundHook = null;
+
+function setBackgroundHook(hook) {
+  backgroundHook = hook;
+}
+
 function drawPageBackground(ctx, W, H, options = {}) {
+  if (backgroundHook) {
+    backgroundHook(ctx, W, H, options);
+    return;
+  }
   const { dots = true } = options;
   ctx.save();
   ctx.fillStyle = C.cream;
@@ -459,6 +474,7 @@ function drawPageFooter(ctx, W, H, pad, left, right) {
 
 module.exports = {
   C,
+  setBackgroundHook,
   PAGE,
   FONT_FILES,
   FONT_FAMILIES,

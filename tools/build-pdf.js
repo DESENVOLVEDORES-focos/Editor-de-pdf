@@ -26,6 +26,9 @@ const { loadAfroImages, drawPageAfro, drawPageAfro2 } = require('./afro');
 const { loadRepublicaImages, drawPageRepublica } = require('./republica');
 const { drawPageFinal } = require('./final');
 const { drawPageIdentificacao, drawPageApresentacao } = require('./abertura');
+const { setBackgroundHook } = require('./ui');
+const { themeFor, drawThemeBackground, drawReadingVeil, drawThemeDecor } = require('./temas');
+const { loadDecor } = require('./decor');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -87,7 +90,23 @@ function buildPdf(file) {
     PAGES.forEach((page, index) => {
       if (index > 0) doc.addPage({ size: [W, H], margin: 0 });
       const ctx = new PdfContext(doc, fontMap);
+
+      // tema visual desta página: fundo, véu de leitura e recortes nas margens
+      const theme = themeFor(index + 1);
+      setBackgroundHook(theme ? (c, w, h) => {
+        drawThemeBackground(c, w, h, theme.palette);
+        if (theme.veil !== false) drawReadingVeil(c, w, h, theme.palette.veil || {});
+      } : null);
+
       page.draw(ctx, W, H);
+
+      // os recortes entram depois do conteúdo, mas só nas margens
+      if (theme && theme.slots) {
+        const slots = theme.slots(W);
+        drawThemeDecor(ctx, W, H, slots, index * 37 + 11);
+      }
+
+      setBackgroundHook(null);
     });
 
     doc.end();
@@ -98,6 +117,7 @@ function buildPdf(file) {
 
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  await loadDecor();
   await loadCoverImages();
   await loadPageImages();
   await loadPage4Images();

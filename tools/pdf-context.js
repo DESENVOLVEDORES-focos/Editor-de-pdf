@@ -648,12 +648,21 @@ class PdfContext {
     const doc = this.doc;
     const source = image && image.__source;
     if (!source) return;
+
+    // escala real da matriz, mesmo com rotação aplicada
+    const sx = Math.hypot(this.m.a, this.m.b) || 1;
+    const sy = Math.hypot(this.m.c, this.m.d) || 1;
+
+    const opts = {
+      width: Math.abs(sx * w),
+      height: Math.abs(sy * h),
+    };
+    // respeita a transparência do contexto (usada nos recortes decorativos)
+    if (this.globalAlpha < 1) opts.opacity = Math.max(0, this.globalAlpha);
+
     const px = this._pt(x, y);
     doc.save();
-    doc.image(source, px.x, px.y, {
-      width: Math.abs(this.m.a * w),
-      height: Math.abs(this.m.d * h),
-    });
+    doc.image(source, px.x, px.y, opts);
     doc.restore();
   }
 
