@@ -20,6 +20,7 @@ const { loadPiaoImages, drawPage8 } = require('./piao');
 const { loadFolcloreImages, drawPageFolclore, drawPageFolclore2 } = require('./folclore');
 const { loadSetembroImages, drawPageSetembro } = require('./setembro');
 const { loadPrimaveraImages, drawPagePrimavera } = require('./primavera');
+const { loadCidadaniaImages, drawPageCidadania, drawPageCidadania2 } = require('./cidadania');
 
 const OUT_DIR = path.join(__dirname, '..', 'assets');
 const W = 595.28; // A4 em pontos
@@ -38,6 +39,8 @@ const PAGES = [
   { name: 'confecção do pião folclórico', draw: (ctx, w, h) => drawPage8(ctx, w, h) },
   { name: '7 de setembro — cobra-ilhoa', draw: (ctx, w, h) => drawPageSetembro(ctx, w, h) },
   { name: 'primavera e sustentabilidade', draw: (ctx, w, h) => drawPagePrimavera(ctx, w, h) },
+  { name: 'cidadania no dia a dia', draw: (ctx, w, h) => drawPageCidadania(ctx, w, h) },
+  { name: 'cidadania — registros', draw: (ctx, w, h) => drawPageCidadania2(ctx, w, h) },
 ];
 
 function buildPdf(file) {
@@ -48,13 +51,13 @@ function buildPdf(file) {
       pdfVersion: '1.7',
       compress: true,
       info: {
-        Title: 'Portfólio — Turma do Integral 2',
-        Author: 'Turma do Integral 2',
+        Title: 'Portfólio — Turma 2 do Integral',
+        Author: 'Turma 2 do Integral',
         Subject: 'Portfólio escolar — Árvore da Amizade, Cuidando de Mim e Semana do Brincar',
         Keywords:
           'portfólio escolar; turma do integral 2; árvore da amizade; primeiro dia de aula; cuidando de mim; saúde; semana do brincar; jogo da velha; bingo do alfabeto; pião folclórico; folclore; boitatá; cultura popular; 7 de setembro; cobra-ilhoa; fauna brasileira; animais em extinção',
-        Creator: 'Turma do Integral 2',
-        Producer: 'Turma do Integral 2',
+        Creator: 'Turma 2 do Integral',
+        Producer: 'Turma 2 do Integral',
       },
     });
 
@@ -88,6 +91,7 @@ function buildPdf(file) {
   await loadFolcloreImages();
   await loadSetembroImages();
   await loadPrimaveraImages();
+  await loadCidadaniaImages();
   await loadPiaoImages();
   const pdf = await buildPdf(path.join(OUT_DIR, 'portfolio-capa.pdf'));
   const kb = (fs.statSync(pdf).size / 1024).toFixed(0);

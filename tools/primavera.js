@@ -46,7 +46,7 @@ const PAGE_PRIMAVERA = {
   lead: 'Flores de papel, asas coloridas e pólen no ar: a turma celebrou a estação das flores.',
   text: TEXTO_PRIMAVERA,
   photos: [{ file: '35-primavera-flores-crepom.png' }, { file: '36-primavera-borboletas.png' }],
-  footer: 'Turma do Integral 2 · Primavera',
+  footer: 'Turma 2 do Integral · Primavera',
   footerRight: 'polinização',
 };
 

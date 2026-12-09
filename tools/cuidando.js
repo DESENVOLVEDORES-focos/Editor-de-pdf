@@ -63,7 +63,7 @@ const PAGE4 = {
     { icon: 'apple', title: 'Alimentação', note: 'escolhas que fazem bem' },
     { icon: 'sun', title: 'Bem-estar', note: 'respeitar os próprios limites' },
   ],
-  footer: 'Turma do Integral 2 · Projeto Cuidando de Mim',
+  footer: 'Turma 2 do Integral · Projeto Cuidando de Mim',
   footerRight: 'saúde e bem-estar',
 };
 
@@ -83,7 +83,7 @@ const PAGE5 = {
     caption: 'A turma reunida, mostrando o que aprendeu sobre cuidar de si',
   },
   closing: 'Cuidar do corpo, da mente e do coração: foi assim que a turma aprendeu a cuidar de si.',
-  footer: 'Turma do Integral 2 · Projeto Cuidando de Mim',
+  footer: 'Turma 2 do Integral · Projeto Cuidando de Mim',
   footerRight: 'corpo, mente e coração',
 };
 

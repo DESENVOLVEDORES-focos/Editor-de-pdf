@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Desenho da capa do "Portfólio — Turma do Integral 2".
+ * Desenho da capa do "Portfólio — Turma 2 do Integral".
  *
  * Todo o layout é vetorial e em coordenadas de pontos de PDF (595 x 842),
  * escrito num contexto de canvas 2D (compatível com `@napi-rs/canvas` e com o
@@ -27,17 +27,17 @@ const C = {
 
 const CONTENT = {
   markTop: 'Portfólio Escolar',
-  headerMeta: 'Integral 2 · 2026',
+  headerMeta: 'Turma 2 do Integral · 2026',
   eyebrow: 'Um registro de aprendizagens e descobertas',
   title: 'PORTFÓLIO',
-  turma: 'TURMA DO INTEGRAL 2',
+  turma: 'TURMA 2 DO INTEGRAL',
   teacherLabel: 'PROFESSORA',
   teacher: 'Maria José Amaral Ferreira',
   quote: [
     'Cada página deste portfólio guarda uma descoberta:',
     'aprender é olhar o mundo com curiosidade e devolvê-lo com criatividade.',
   ],
-  footerLeft: 'Turma do Integral 2 · ano letivo 2026',
+  footerLeft: 'Turma 2 do Integral · ano letivo 2026',
   footerRight: 'Feito com carinho pela turma',
 };
 

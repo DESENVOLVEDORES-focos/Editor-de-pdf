@@ -45,7 +45,7 @@ const PAGE2 = {
   text: TEXTO_ATIVIDADE,
   foto1: { file: '07-painel-arvore-da-amizade.jpg', caption: 'Árvore da Amizade, construída pela turma' },
   foto2: { file: '03-dupla-frente-a-arvore.jpg', caption: 'Dupla de amigos diante da Árvore da Amizade' },
-  footer: 'Turma do Integral 2 · Árvore da Amizade',
+  footer: 'Turma 2 do Integral · Árvore da Amizade',
   footerRight: 'corações e abraços',
 };
 
@@ -62,7 +62,7 @@ const PAGE3 = {
     { file: '01-abraco-dos-meninos.jpg', caption: 'Amizades do primeiro dia' },
   ],
   closing: 'União, respeito e cooperação: foi assim que a turma plantou a sua Árvore da Amizade.',
-  footer: 'Turma do Integral 2 · Árvore da Amizade',
+  footer: 'Turma 2 do Integral · Árvore da Amizade',
   footerRight: 'Feito com carinho pela turma',
 };
 

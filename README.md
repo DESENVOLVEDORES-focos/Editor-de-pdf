@@ -1,4 +1,4 @@
-# Portfólio — Turma do Integral 2
+# Portfólio — Turma 2 do Integral
 
 Estrutura:
 
@@ -10,7 +10,7 @@ assets/portfolio-capa.pdf   a capa do portfólio (entrega principal)
 **O documento é [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf)** — uma
 página, estática. O `index.html` existe apenas para exibi-lo.
 
-Capa de apresentação do portfólio escolar da Turma do Integral 2, professora
+Capa de apresentação do portfólio escolar da Turma 2 do Integral, professora
 **Maria José Amaral Ferreira**. Um PDF A4, pronto para visualizar, imprimir
 ou compartilhar.
 
@@ -18,20 +18,20 @@ ou compartilhar.
 
 | Item | Detalhe |
 | --- | --- |
-| Formato | PDF 1.7, 12 páginas, A4 (595 × 842 pt) |
+| Formato | PDF 1.7, 14 páginas, A4 (595 × 842 pt) |
 | Conteúdo | 100% estático — sem links, botões, formulários, vídeos ou JavaScript |
 | Tipos | Texto vetorial com fontes embutidas (selecionável e nítido em qualquer zoom) |
-| Tamanho | ~28 MB (inclui as fotografias) |
+| Tamanho | ~39 MB (inclui as fotografias) |
 | Impressão | A4 sem margens extras; as cores claras funcionam bem em papel comum |
 
-Conferência do PDF: 12 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
+Conferência do PDF: 14 páginas, 0 anotações/links, 6 fontes embutidas, nenhum
 `/JavaScript`, `/AcroForm` ou `/OpenAction`. Fotografias embutidas no tamanho
 original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 1600 × 1200 e 1600 × 900), sem recorte nem recompressão.
 
 ## Páginas
 
-1. **Capa** — PORTFÓLIO · TURMA DO INTEGRAL 2 · professora Maria José Amaral Ferreira.
+1. **Capa** — PORTFÓLIO · TURMA 2 DO INTEGRAL · professora Maria José Amaral Ferreira.
 2. **Árvore da Amizade · Primeiro dia de aula** — abertura da atividade com o texto
    original completo e as primeiras fotografias (o painel em destaque).
 3. **Laços que a turma construiu** — continuidade fotográfica (grade de 4), legendas
@@ -50,7 +50,7 @@ original (900 × 1600, 1125 × 1385, 1200 × 1600, 1440 × 1440, 1590 × 1125,
 
 As fotos ficam em `assets/fotos/` (originais, nomes descritivos) e nunca são
 alteradas: entram inteiras, na proporção original, com moldura de papel e sombra
-suave, nas páginas 2 a 12.
+suave, nas páginas 2 a 14.
 
 **As fotografias não levam legenda.** Elas falam por si: o texto de cada atividade
 é somente o título, o subtítulo, a frase de abertura, o parágrafo geral e a frase
@@ -59,9 +59,9 @@ de encerramento. Nada de descrição individual, numeração ou identificação 
 
 ## O que a capa traz
 
-1. Cabeçalho discreto: “Portfólio Escolar” e o selo “Integral 2 · 2026”.
+1. Cabeçalho discreto: “Portfólio Escolar” e o selo “Turma 2 do Integral · 2026”.
 2. **PORTFÓLIO** em serifa editorial grande, com traço terracota feito à mão.
-3. **TURMA DO INTEGRAL 2** em versalete espaçado.
+3. **TURMA 2 DO INTEGRAL** em versalete espaçado.
 4. Cartão da **professora Maria José Amaral Ferreira**, com selo de iniciais.
 5. Frase inspiradora sobre aprendizagem, curiosidade e criatividade.
 6. Rodapé com o ano letivo e a assinatura “Feito com carinho pela turma”.
@@ -146,6 +146,7 @@ tools/folclore.js      páginas 8 e 9 — Folclore (Boitatá)
 tools/piao.js          página 10 — Confecção do Pião Folclórico
 tools/setembro.js      página 11 — 7 de Setembro (Cobra-Ilhoa)
 tools/primavera.js     página 12 — Primavera e Sustentabilidade
+tools/cidadania.js     páginas 13–14 — Cidadania no Dia a Dia (trânsito)
 index.html             visualizador do PDF (barra de zoom, páginas, tela cheia)
 styles.css             apenas a moldura do visualizador (nada sobre o documento)
 viewer.js              carrega, navega e atualiza o PDF automaticamente

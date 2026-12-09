@@ -47,7 +47,7 @@ const PAGE_SETEMBRO = {
   lead: 'O desfile cívico da turma levou à avenida um alerta pela fauna em extinção.',
   text: TEXTO_SETE,
   photo: { file: '32-sete-setembro-desfile.png' },
-  footer: 'Turma do Integral 2 · 7 de Setembro',
+  footer: 'Turma 2 do Integral · 7 de Setembro',
   footerRight: 'fauna brasileira',
 };
 

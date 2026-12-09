@@ -61,7 +61,7 @@ const PAGE_FOLCLORE = {
       caption: 'Serpente de fogo e chamas',
     },
   ],
-  footer: 'Turma do Integral 2 · Folclore',
+  footer: 'Turma 2 do Integral · Folclore',
   footerRight: 'lendas e cultura popular',
 };
 
@@ -73,7 +73,7 @@ const PAGE_FOLCLORE_2 = {
     { file: '29-folclore-boitata-sala.png' },
     { file: '30-folclore-boitata-estojo.png' },
   ],
-  footer: 'Turma do Integral 2 · Folclore',
+  footer: 'Turma 2 do Integral · Folclore',
   footerRight: 'cultura popular',
 };
 

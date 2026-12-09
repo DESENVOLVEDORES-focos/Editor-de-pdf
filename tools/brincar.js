@@ -69,7 +69,7 @@ const PAGE6 = {
       caption: 'Atenção e estratégia a cada jogada',
     },
   ],
-  footer: 'Turma do Integral 2 · Semana do Brincar',
+  footer: 'Turma 2 do Integral · Semana do Brincar',
   footerRight: 'jogo da velha',
 };
 
@@ -97,7 +97,7 @@ const PAGE7 = {
       role: 'tall',
     },
   ],
-  footer: 'Turma do Integral 2 · Semana do Brincar',
+  footer: 'Turma 2 do Integral · Semana do Brincar',
   footerRight: 'bingo do alfabeto',
 };
 

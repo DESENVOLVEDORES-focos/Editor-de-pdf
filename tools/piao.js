@@ -63,7 +63,7 @@ const PAGE8 = {
     },
   ],
   closing: 'Do folclore para as mãos: brincar, criar e aprender com as tradições.',
-  footer: 'Turma do Integral 2 · Confecção do Pião Folclórico',
+  footer: 'Turma 2 do Integral · Confecção do Pião Folclórico',
   footerRight: 'folclore e tradição',
 };
 

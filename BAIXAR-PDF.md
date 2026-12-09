@@ -1,6 +1,6 @@
 # 📄 Baixar o PDF do portfólio
 
-**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 12 páginas A4, ~28 MB
+**Arquivo:** [`assets/portfolio-capa.pdf`](assets/portfolio-capa.pdf) — 14 páginas A4, ~39 MB
 
 ## Link direto (branch `arena/93926d9d-editor-de-pdf`)
 
@@ -10,7 +10,7 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 
 | Página | Conteúdo |
 | --- | --- |
-| 1 | Capa — PORTFÓLIO · TURMA DO INTEGRAL 2 · prof. Maria José Amaral Ferreira |
+| 1 | Capa — PORTFÓLIO · TURMA 2 DO INTEGRAL · prof. Maria José Amaral Ferreira |
 | 2 | Árvore da Amizade · Primeiro dia de aula — texto completo + painel e dupla de amigos |
 | 3 | Laços que a turma construiu — grade com as demais fotografias e encerramento |
 | 4 | Cuidando de Mim · saúde e cuidados com o corpo — texto completo, pilares e a montagem de registros |
@@ -22,6 +22,8 @@ https://github.com/DESENVOLVEDORES-focos/Editor-de-pdf/raw/arena/93926d9d-editor
 | 10 | Confecção do Pião Folclórico — última atividade da sequência de folclore |
 | 11 | 7 de Setembro · Cobra-Ilhoa — desfile cívico e preservação da fauna brasileira |
 | 12 | Primavera e Sustentabilidade — flores, borboletas e polinização |
+| 13 | Cidadania no Dia a Dia — trânsito, regras e sustentabilidade |
+| 14 | Cidadania no Dia a Dia — registros da atividade |
 
 Documento estático (sem links, formulários ou JavaScript), com as fotos no
 tamanho original e as fontes embutidas — pronto para abrir, imprimir e compartilhar.
